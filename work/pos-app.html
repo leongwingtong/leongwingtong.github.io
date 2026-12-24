@@ -11,7 +11,7 @@
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=Mulish:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=Space+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body class="case" style="--tint:#fbdcae">
@@ -28,7 +28,7 @@
 </div></section>
 <div class="cover"><div class="wrap"><img src="../assets/cover-pos.jpg" width="1920" height="1215" alt="Point-of-sale terminal showing a food menu, surrounded by dishes"></div></div>
 <div class="band"><div class="wrap">
-<div class="stats"><div><b>20%</b><span>less cashier task completion time in usability testing</span><i class="cut" style="--to:80%"></i></div><div><b>400+</b><span>terminals running the app</span></div></div>
+<div class="stats"><div><b>20%</b><span>less cashier task completion time in usability testing</span></div><div><b>400+</b><span>terminals running the app</span></div></div>
 <section class="part">
   <h2>The cost of inefficient order taking</h2>
   <div><p>A cashier’s most important task is to process orders and clear the queue. The original interface made that harder. Support for only one product variant led to miscommunicated orders, and cluttered buttons overwhelmed new cashiers.</p><p>Elderly cashiers and those with low English literacy struggled with small text and untranslated error messages.</p></div>
@@ -40,11 +40,6 @@
   <h2>Working through outages</h2>
   <div><p>Internet and electricity outages regularly paralysed service. I designed the app around a local-first architecture: data is stored on the Android device, so it keeps working offline and syncs to the cloud when the connection is stable.</p></div>
 </section>
-<section class="story offline"><div class="pin">
-<div class="swap"><p class="cap" data-until=".22">The internet is up</p><p class="cap" data-at=".22" data-until=".72">The internet drops. Orders don’t.</p><p class="cap" data-at=".72">Back online, everything syncs</p></div>
-<div class="panel"><strong>Orders</strong><ul><li data-at="0.12"><span>Laksa</span><span class="swap"><span data-until="0.16" aria-hidden="true">Saved on device</span><span data-at="0.16" class="synced">Synced</span></span></li><li data-at="0.3"><span>Fishball noodles</span><span class="swap"><span data-until="0.78" aria-hidden="true">Saved on device</span><span data-at="0.78" class="synced">Synced</span></span></li><li data-at="0.42"><span>Meatball noodles</span><span class="swap"><span data-until="0.78" aria-hidden="true">Saved on device</span><span data-at="0.78" class="synced">Synced</span></span></li><li data-at="0.54"><span>Curry rice</span><span class="swap"><span data-until="0.78" aria-hidden="true">Saved on device</span><span data-at="0.78" class="synced">Synced</span></span></li></ul></div>
-<p class="note">Illustration of the local-first design</p>
-</div></section>
 <section class="part">
   <h2>Recognition over recall</h2>
   <div><p>I replaced text labels with images and icons, added multiple languages and increased font sizes. Display labels match the physical menu numbers customers use to order.</p><p>To reduce hand travel, steppers moved onto the cart items. “Clear all” became a deliberate swipe to delete, and the clustered payment buttons were separated into distinct targets.</p></div>
@@ -53,11 +48,6 @@
 <div class="swap"><p class="cap" data-until=".45">Before: clustered buttons</p><p class="cap" data-at=".45">After: controls on the item, one clear payment button</p></div>
 <div class="pair" style="--ratio:960/1228"><img src="../assets/pos-cart-before.png" width="960" height="1228" alt="Original cart with a dense grid of grey buttons" loading=lazy><img class="after" src="../assets/pos-cart-after.png" width="960" height="1228" alt="Redesigned cart with a stepper on the item and one large payment button" loading=lazy></div>
 </div></section>
-<section class="try"><div><h2>Try the cart</h2><p>Change a quantity, swipe to clear the order, or take payment.</p><p class="note">Recreated for this page with sample prices</p></div>
-<div class="cart"><ul><li data-price="5.00"><span><b>Laksa</b><small>Meepok</small></span><output class="sum">5.00</output><div class="stepper"><button type="button" data-add="-1" aria-label="One less Laksa">−</button><output class="qty">1</output><button type="button" data-add="1" aria-label="One more Laksa">+</button></div></li><li data-price="5.10"><span><b>Fishball noodles</b><small>Dry</small></span><output class="sum">5.10</output><div class="stepper"><button type="button" data-add="-1" aria-label="One less Fishball noodles">−</button><output class="qty">1</output><button type="button" data-add="1" aria-label="One more Fishball noodles">+</button></div></li></ul>
-<label class="swipe"><span>Swipe to clear</span><input type="range" min="0" max="100" value="0" aria-label="Swipe to clear the order"></label>
-<button type="button" class="pay"><span>Pay</span><span class="total">10.10</span></button>
-<p class="said" role="status"></p></div></section>
 <section class="part">
   <h2>Testing two ways to choose options</h2>
   <div><p>I tested two layouts for multiple product options with five cashiers: step by step, and one scrolling page. Step by step felt organised, but the single page was significantly faster. It needed fewer taps and never made cashiers wait for a screen change.</p></div>

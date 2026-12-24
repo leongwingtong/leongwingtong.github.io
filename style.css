@@ -37,23 +37,21 @@ nav a:hover, nav [aria-current] { text-decoration: underline; }
 .hero { padding-top: clamp(24px, 4vw, 56px); padding-bottom: 0; text-align: center; }
 .hero h1 { max-width: 15ch; margin-inline: auto; }
 .hero p { margin: 22px auto 0; max-width: 54ch; font-size: 19px; }
-/* Stickers: a loose pile under the intro, or scattered around it on wide screens */
-.stickers { position: relative; max-width: 760px; margin: clamp(28px, 4vw, 44px) auto 0; aspect-ratio: 10 / 6; }
+/* Intro in the centre, one sticker in each corner */
+.hero .wrap { position: relative; padding-block: min(42vw, 235px); }
 .stickers img { position: absolute; transition: transform .25s; }
-.stickers img:nth-child(1) { width: 34%; left: 3%; top: 2%; transform: rotate(-12deg); }
-.stickers img:nth-child(2) { width: 38%; left: 12%; top: 66%; transform: rotate(14deg); }
-.stickers img:nth-child(3) { width: 32%; left: 60%; top: 50%; transform: rotate(-9deg); }
-.stickers img:nth-child(4) { width: 26%; left: 58%; top: 0; transform: rotate(16deg); }
+.stickers img:nth-child(1) { width: min(40%, 230px); left: 0; top: 8px; transform: rotate(-12deg); }
+.stickers img:nth-child(2) { width: min(48%, 290px); left: 0; bottom: 40px; transform: rotate(14deg); }
+.stickers img:nth-child(3) { width: min(40%, 235px); right: 0; bottom: 8px; transform: rotate(-9deg); }
+.stickers img:nth-child(4) { width: min(34%, 195px); right: 0; top: 8px; transform: rotate(16deg); }
 @media (min-width: 1100px) {
-  .hero .wrap { position: relative; min-height: 600px; padding-top: 64px; }
+  .hero .wrap { display: flex; flex-direction: column; justify-content: center; min-height: clamp(560px, calc(100svh - 150px), 740px); padding-block: 0; }
   .hero p:not(.hint) { max-width: 40ch; }
-  .stickers { position: static; max-width: none; margin: 0; aspect-ratio: auto; }
-  .stickers img:nth-child(1) { width: 250px; left: 0; top: 0; }
-  .stickers img:nth-child(2) { width: 300px; left: 7%; top: 400px; }
-  .stickers img:nth-child(3) { width: 260px; left: 66%; top: 365px; }
-  .stickers img:nth-child(4) { width: 215px; left: 80%; top: 30px; }
+  .stickers img:nth-child(1) { width: 260px; }
+  .stickers img:nth-child(2) { width: 310px; }
+  .stickers img:nth-child(3) { width: 270px; }
+  .stickers img:nth-child(4) { width: 220px; }
 }
-
 
 /* Work list */
 .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 72px) clamp(20px, 3vw, 40px); margin-top: 40px; }
@@ -112,13 +110,6 @@ footer a:focus-visible { outline-color: #fff; }
 @media (max-width: 760px) {
   .work, .part, .about, .skills, .shots.two { grid-template-columns: minmax(0, 1fr); }
   .jobs li { grid-template-columns: 1fr; }
-}
-@media (max-width: 480px) {
-  .stickers { aspect-ratio: 1; }
-  .stickers img:nth-child(1) { width: 48%; left: 0; }
-  .stickers img:nth-child(2) { width: 54%; left: 1%; top: 60%; }
-  .stickers img:nth-child(3) { width: 45%; left: 54%; top: 57%; }
-  .stickers img:nth-child(4) { width: 38%; left: 57%; top: 8%; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

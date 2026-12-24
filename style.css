@@ -185,14 +185,13 @@ footer a:focus-visible { outline-color: #fff; }
 /* TCG: all four screens slide in together, 1 and 3 from above, 2 and 4 from below, then the chart draws itself */
 .s-tcg { background: #0a70c4; }
 .s-tcg .back { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.rise { position: absolute; left: 50%; top: 50%; width: min(88cqw, 135cqh); aspect-ratio: 1019 / 634; transform: translate(-50%, -50%); }
-.rise img { position: absolute; max-width: none; border-radius: 18% / 7.8%; transition: transform 1s cubic-bezier(.2, .8, .2, 1) .15s; }
-.rise img:last-child { border-radius: 16.8% / 7.7%; }
+.rise { position: absolute; left: 50%; top: 50%; width: min(88cqw, 135cqh); aspect-ratio: 1359 / 850; transform: translate(-50%, -50%); }
+.rise b { position: absolute; width: 27.594%; height: 96.47%; background: url(assets/tcg-screens.webp) 0 0 / 437.33% 100%; transition: transform 1s cubic-bezier(.2, .8, .2, 1) .15s; }
 /* a plain strip slides off the chart to reveal the line */
-.rise i { position: absolute; left: 24.15%; top: 23.66%; width: 25.81%; height: 15.3%; background: linear-gradient(#f2f6f9, #f6f4e8); clip-path: inset(0 0 0 100%); transition: transform 1s cubic-bezier(.2, .8, .2, 1) .15s, clip-path 1.2s cubic-bezier(.5, 0, .3, 1) .8s; }
-.anim .s-tcg:not(.live) .rise img { transform: translateY(16%); transition: none; }
-.anim .s-tcg:not(.live) .rise img:nth-of-type(odd) { transform: translateY(-16%); }
-.anim .s-tcg:not(.live) .rise i { transform: translateY(calc(16% * 611 / 97)); clip-path: inset(0); transition: none; }
+.rise i { position: absolute; left: 24.14%; top: 23.53%; width: 27.594%; height: 15.18%; background: linear-gradient(#f3f8fb, #faf6e8); clip-path: inset(0 0 0 100%); transition: transform 1s cubic-bezier(.2, .8, .2, 1) .15s, clip-path 1.2s cubic-bezier(.5, 0, .3, 1) .8s; }
+.anim .s-tcg:not(.live) .rise b { transform: translateY(16%); transition: none; }
+.anim .s-tcg:not(.live) .rise b:nth-of-type(odd) { transform: translateY(-16%); }
+.anim .s-tcg:not(.live) .rise i { transform: translateY(calc(16% * 820 / 129)); clip-path: inset(0); transition: none; }
 /* The other covers: .art is the whole cover, with moving pieces of it placed on top */
 .art { position: absolute; left: 50%; top: 50%; width: max(100cqw, 160.2cqh); translate: -50% -50%; }
 .art > img:first-child { width: 100%; }

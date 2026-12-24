@@ -37,20 +37,20 @@ nav a:hover, nav [aria-current] { text-decoration: underline; }
 .hero { padding-top: clamp(24px, 4vw, 56px); padding-bottom: 0; text-align: center; }
 .hero h1 { max-width: 15ch; margin-inline: auto; }
 .hero p { margin: 22px auto 0; max-width: 54ch; font-size: 19px; }
-/* Intro in the centre, one sticker in each corner */
-.hero .wrap { position: relative; padding-block: min(42vw, 235px); }
+/* Intro in the centre, stickers placed loosely towards the corners */
+.hero .wrap { position: relative; padding-block: min(46vw, 270px); }
 .stickers img { position: absolute; transition: transform .25s; }
-.stickers img:nth-child(1) { width: min(40%, 230px); left: 0; top: 8px; transform: rotate(-12deg); }
-.stickers img:nth-child(2) { width: min(48%, 290px); left: 0; bottom: 40px; transform: rotate(14deg); }
-.stickers img:nth-child(3) { width: min(40%, 235px); right: 0; bottom: 8px; transform: rotate(-9deg); }
-.stickers img:nth-child(4) { width: min(34%, 195px); right: 0; top: 8px; transform: rotate(16deg); }
+.stickers img:nth-child(1) { width: min(42%, 235px); left: -1%; top: 26px; transform: rotate(-14deg); }
+.stickers img:nth-child(2) { width: min(46%, 280px); left: 6%; bottom: 12px; transform: rotate(8deg); }
+.stickers img:nth-child(3) { width: min(39%, 230px); right: -2%; bottom: 44px; transform: rotate(-5deg); }
+.stickers img:nth-child(4) { width: min(31%, 180px); right: 9%; top: -6px; transform: rotate(21deg); }
 @media (min-width: 1100px) {
-  .hero .wrap { display: flex; flex-direction: column; justify-content: center; min-height: clamp(560px, calc(100svh - 150px), 740px); padding-block: 0; }
-  .hero p:not(.hint) { max-width: 40ch; }
-  .stickers img:nth-child(1) { width: 260px; }
-  .stickers img:nth-child(2) { width: 310px; }
-  .stickers img:nth-child(3) { width: 270px; }
-  .stickers img:nth-child(4) { width: 220px; }
+  .hero .wrap { display: flex; flex-direction: column; justify-content: center; min-height: clamp(580px, calc(100svh - 150px), 740px); padding-block: 0; }
+  .hero p { max-width: 40ch; }
+  .stickers img:nth-child(1) { width: clamp(225px, 18vw, 265px); left: 0; top: clamp(20px, calc((100vw - 1100px) * .3), 64px); }
+  .stickers img:nth-child(2) { width: 290px; left: 7%; bottom: 22px; }
+  .stickers img:nth-child(3) { width: 270px; right: -2%; bottom: clamp(16px, calc((100vw - 1100px) * .4), 104px); }
+  .stickers img:nth-child(4) { width: clamp(180px, 14.5vw, 205px); right: 7%; top: -14px; }
 }
 
 /* Work list */
@@ -119,11 +119,9 @@ footer a:focus-visible { outline-color: #fff; }
 /* Stickers you can move */
 .stickers img { user-select: none; filter: drop-shadow(0 2px 5px #123a7538); }
 .stickers img.held { transition: none; filter: drop-shadow(0 14px 10px #123a7540); }
-.hint { display: none; }
 @media (pointer: fine) {
   .stickers img { cursor: grab; }
   .stickers .held { cursor: grabbing; }
-  .hero .hint { display: block; font-size: 16px; color: var(--deep); margin-top: 28px; }
 }
 
 /* Work as a deck of cards */

@@ -37,12 +37,22 @@ nav a:hover, nav [aria-current] { text-decoration: underline; }
 .hero { padding-top: clamp(24px, 4vw, 56px); padding-bottom: 0; text-align: center; }
 .hero h1 { max-width: 15ch; margin-inline: auto; }
 .hero p { margin: 22px auto 0; max-width: 54ch; font-size: 19px; }
-.stickers { display: flex; justify-content: center; align-items: center; margin-top: clamp(28px, 4vw, 52px); }
-.stickers img { transition: transform .25s; }
-.stickers img:nth-child(1) { width: 25%; transform: rotate(-8deg); }
-.stickers img:nth-child(2) { width: 30%; margin-left: -4%; transform: rotate(9deg); }
-.stickers img:nth-child(3) { width: 27%; margin-left: -4%; transform: rotate(-4deg); }
-.stickers img:nth-child(4) { width: 23%; margin-left: -2%; transform: rotate(6deg); }
+/* Stickers: a loose pile under the intro, or scattered around it on wide screens */
+.stickers { position: relative; max-width: 760px; margin: clamp(28px, 4vw, 44px) auto 0; aspect-ratio: 10 / 6; }
+.stickers img { position: absolute; transition: transform .25s; }
+.stickers img:nth-child(1) { width: 34%; left: 3%; top: 2%; transform: rotate(-12deg); }
+.stickers img:nth-child(2) { width: 38%; left: 12%; top: 66%; transform: rotate(14deg); }
+.stickers img:nth-child(3) { width: 32%; left: 60%; top: 50%; transform: rotate(-9deg); }
+.stickers img:nth-child(4) { width: 26%; left: 58%; top: 0; transform: rotate(16deg); }
+@media (min-width: 1100px) {
+  .hero .wrap { position: relative; min-height: 600px; padding-top: 64px; }
+  .hero p:not(.hint) { max-width: 40ch; }
+  .stickers { position: static; max-width: none; margin: 0; aspect-ratio: auto; }
+  .stickers img:nth-child(1) { width: 250px; left: 0; top: 0; }
+  .stickers img:nth-child(2) { width: 300px; left: 7%; top: 400px; }
+  .stickers img:nth-child(3) { width: 260px; left: 66%; top: 365px; }
+  .stickers img:nth-child(4) { width: 215px; left: 80%; top: 30px; }
+}
 
 
 /* Work list */
@@ -104,8 +114,11 @@ footer a:focus-visible { outline-color: #fff; }
   .jobs li { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
-  .stickers { flex-wrap: wrap; gap: 10px 0; }
-  .stickers img:nth-child(1), .stickers img:nth-child(2), .stickers img:nth-child(3), .stickers img:nth-child(4) { width: 46%; margin: 0; }
+  .stickers { aspect-ratio: 1; }
+  .stickers img:nth-child(1) { width: 48%; left: 0; }
+  .stickers img:nth-child(2) { width: 54%; left: 1%; top: 60%; }
+  .stickers img:nth-child(3) { width: 45%; left: 54%; top: 57%; }
+  .stickers img:nth-child(4) { width: 38%; left: 57%; top: 8%; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -113,7 +126,7 @@ footer a:focus-visible { outline-color: #fff; }
 }
 
 /* Stickers you can move */
-.stickers img { position: relative; user-select: none; filter: drop-shadow(0 2px 5px #123a7538); }
+.stickers img { user-select: none; filter: drop-shadow(0 2px 5px #123a7538); }
 .stickers img.held { transition: none; filter: drop-shadow(0 14px 10px #123a7540); }
 .hint { display: none; }
 @media (pointer: fine) {

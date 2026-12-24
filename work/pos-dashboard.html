@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otopos dashboard, Leong Wing Tong</title>
+<meta name="description" content="One menu system for restaurants with many outlets. A case study by Leong Wing Tong.">
+<meta property="og:title" content="Otopos dashboard, Leong Wing Tong">
+<meta property="og:description" content="One menu system for restaurants with many outlets. A case study by Leong Wing Tong.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="case" style="--tint:#fbdcae">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+  <a href="../index.html"><img src="../assets/logo.svg" width="38" height="45" alt="Leong Wing Tong, home"></a>
+  <nav><a href="../index.html#work">Work</a><a href="../about.html">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<section class="intro band"><div class="wrap">
+  <h1>One menu system for restaurants with many outlets</h1>
+  <p class="lead">Fei Siong Group’s IT executives manage 400 point-of-sale terminals across quick service restaurants and food atriums. Their dashboard couldn’t handle menus that vary by outlet. As lead designer, I redesigned it to make bulk updates efficient.</p>
+  <dl class="facts"><div><dt>Client</dt><dd>Fei Siong Group</dd></div><div><dt>Role</dt><dd>Product Design Lead</dd></div><div><dt>Year</dt><dd>2022 – 2023</dd></div><div><dt>Industry</dt><dd>Food and beverage</dd></div></dl>
+</div></section>
+<div class="cover"><div class="wrap"><img src="../assets/cover-dashboard.jpg" width="1920" height="1200" alt="Point-of-sale dashboard product list"></div></div>
+<div class="band"><div class="wrap">
+<div class="stats"><div><b>50%</b><span>less task completion time in testing</span></div><div><b>100%</b><span>user acceptance rate</span></div><div><b>70%</b><span>fewer categories to manage</span></div></div>
+<section class="part">
+  <h2>When one menu doesn’t fit all</h2>
+  <div><p>Outlets share similar menus with their own variations, but the old system kept each outlet’s items separate. A single price change had to be repeated outlet by outlet. A simple bulk update wouldn’t work either, because the menus were too customised.</p></div>
+  <div class="shots">
+    <figure><img src="../assets/dash-journey.jpg" width="1800" height="1135" alt="Journey map for updating prices by CSV, with frustration peaking when checking the imported menu" loading=lazy><figcaption>Updating prices by CSV, before the redesign</figcaption></figure>
+  </div>
+</section>
+<section class="part">
+  <h2>Shared categories, local prices</h2>
+  <div><p>After exploring several approaches, including tagging individual items, we chose master categories shared across selected outlets. A group of products can be updated together, which matches how brand managers request changes.</p><p>Each product has a default price and a list of the terminals using it. Outlets can override the price or hide the product. This cut the categories to manage by 70% and eliminated CSV-related errors.</p></div>
+  <div class="shots">
+    <figure><img src="../assets/dash-master.jpg" width="2411" height="1448" alt="Wireframe flow from the product list to one outlet’s menu" loading=lazy><figcaption>Wireframes: from master products to one outlet’s menu</figcaption></figure>
+    <figure><img src="../assets/dash-pricing.jpg" width="1800" height="757" alt="Product page with price overrides for individual terminals" loading=lazy><figcaption>Price overrides by terminal</figcaption></figure>
+  </div>
+</section>
+<section class="part">
+  <h2>Updates that go live when ready</h2>
+  <div><p>With a manual sync, executives can set up menus in advance and push them to individual terminals only when they are ready.</p></div>
+</section>
+<section class="part">
+  <h2>Central control, local flexibility</h2>
+  <div><p>The deeper problem was running a multi-outlet group on a model built for separate outlets. A central catalogue with local overrides removed that limit and kept the flexibility outlets needed.</p></div>
+  <div class="shots">
+    <figure><img src="../assets/dash-system.jpg" width="1600" height="900" alt="Dashboard component library with navigation, form and listing components" loading=lazy><figcaption>Component library</figcaption></figure>
+  </div>
+</section>
+</div></div>
+<section class="next band"><div class="wrap"><p>Next project</p><a href="tcg-unite.html">TCG Unite app</a></div></section>
+</main>
+<footer id="contact" class="band"><div class="wrap">
+  <h2>Let’s work together</h2>
+  <a class="mail" href="mailto:leongwingtong@gmail.com">leongwingtong@gmail.com</a>
+  <div class="end"><span>© 2026 Leong Wing Tong</span><a href="https://www.linkedin.com/in/wing-tong-leong/">LinkedIn</a></div>
+</div></footer>
+</body>
+</html>

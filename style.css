@@ -34,8 +34,7 @@ nav a { text-decoration: none; font-weight: 500; padding: 10px 0; }
 nav a:hover, nav [aria-current] { text-decoration: underline; }
 
 /* Home hero */
-.home { --top: var(--sky); }
-.hero { background: var(--sky); padding-top: clamp(24px, 4vw, 56px); padding-bottom: clamp(36px, 5vw, 72px); text-align: center; }
+.hero { padding-top: clamp(24px, 4vw, 56px); padding-bottom: 0; text-align: center; }
 .hero h1 { max-width: 15ch; margin-inline: auto; }
 .hero p { margin: 22px auto 0; max-width: 54ch; font-size: 19px; }
 .stickers { display: flex; justify-content: center; align-items: center; margin-top: clamp(28px, 4vw, 52px); }
@@ -114,8 +113,8 @@ footer a:focus-visible { outline-color: #fff; }
 }
 
 /* Stickers you can move */
-.stickers img { position: relative; user-select: none; }
-.stickers .held { transition: none; filter: drop-shadow(0 14px 10px #123a7540); }
+.stickers img { position: relative; user-select: none; filter: drop-shadow(0 2px 5px #123a7538); }
+.stickers img.held { transition: none; filter: drop-shadow(0 14px 10px #123a7540); }
 .hint { display: none; }
 @media (pointer: fine) {
   .stickers img { cursor: grab; }

@@ -39,18 +39,21 @@ nav a:hover, nav [aria-current] { text-decoration: underline; }
 .hero p { margin: 22px auto 0; max-width: 54ch; font-size: 19px; }
 /* Intro in the centre, stickers placed loosely towards the corners */
 .hero .wrap { position: relative; padding-block: min(46vw, 270px); }
+/* The lettering is the same size in all four files, so one shared scale (--s) keeps it equal on the page */
+.stickers { --s: min(.034vw, .215px); }
 .stickers img { position: absolute; transition: transform .25s; }
-.stickers img:nth-child(1) { width: min(42%, 235px); left: -1%; top: 26px; transform: rotate(-14deg); }
-.stickers img:nth-child(2) { width: min(46%, 280px); left: 6%; bottom: 12px; transform: rotate(8deg); }
-.stickers img:nth-child(3) { width: min(39%, 230px); right: -2%; bottom: 44px; transform: rotate(-5deg); }
-.stickers img:nth-child(4) { width: min(31%, 180px); right: 9%; top: -6px; transform: rotate(21deg); }
+.stickers img:nth-child(1) { width: calc(var(--s) * 840); left: -1%; top: 26px; transform: rotate(-14deg); }
+.stickers img:nth-child(2) { width: calc(var(--s) * 1062); left: 6%; bottom: 12px; transform: rotate(8deg); }
+.stickers img:nth-child(3) { width: calc(var(--s) * 916); right: -2%; bottom: 44px; transform: rotate(-5deg); }
+.stickers img:nth-child(4) { width: calc(var(--s) * 772); right: 9%; top: -6px; transform: rotate(21deg); }
 @media (min-width: 1100px) {
   .hero .wrap { display: flex; flex-direction: column; justify-content: center; min-height: clamp(580px, calc(100svh - 150px), 740px); padding-block: 0; }
   .hero p { max-width: 40ch; }
-  .stickers img:nth-child(1) { width: clamp(225px, 18vw, 265px); left: 0; top: clamp(20px, calc((100vw - 1100px) * .3), 64px); }
-  .stickers img:nth-child(2) { width: 290px; left: 7%; bottom: 22px; }
-  .stickers img:nth-child(3) { width: 270px; right: -2%; bottom: clamp(16px, calc((100vw - 1100px) * .4), 104px); }
-  .stickers img:nth-child(4) { width: clamp(180px, 14.5vw, 205px); right: 7%; top: -14px; }
+  .stickers { --s: clamp(.215px, .0172vw, .245px); }
+  .stickers img:nth-child(1) { left: 0; top: clamp(20px, calc((100vw - 1100px) * .3), 64px); }
+  .stickers img:nth-child(2) { left: 7%; bottom: 22px; }
+  .stickers img:nth-child(3) { right: -2%; bottom: clamp(16px, calc((100vw - 1100px) * .4), 104px); }
+  .stickers img:nth-child(4) { right: 7%; top: -14px; }
 }
 
 /* Work list */
@@ -126,7 +129,9 @@ footer a:focus-visible { outline-color: #fff; }
 
 /* Work as a deck of cards */
 .deck { margin-top: 36px; display: grid; gap: 28px; }
-.deck a { position: sticky; top: calc(20px + var(--i) * 16px); display: grid; grid-template-columns: 5fr 8fr; min-height: min(74vh, 580px); border-radius: 24px; overflow: hidden; background: var(--c); text-decoration: none; box-shadow: 0 -6px 24px #14233b1f; }
+.deck .card { position: sticky; top: calc(20px + var(--i) * 16px); border-radius: 24px; overflow: hidden; background: var(--c); box-shadow: 0 -6px 24px #14233b1f; }
+.deck a { display: grid; grid-template-columns: 5fr 8fr; min-height: min(74vh, 580px); border-radius: 24px; overflow: hidden; background: var(--c); text-decoration: none; }
+.deck a:focus-visible { outline-offset: -5px; border-radius: 24px; }
 .deck .say { padding: clamp(24px, 3.4vw, 48px); display: flex; flex-direction: column; }
 .deck h3 { font-size: clamp(34px, 4vw, 56px); margin-bottom: 14px; }
 .deck p { margin: 0; }
@@ -178,7 +183,7 @@ footer a:focus-visible { outline-color: #fff; }
   .till { grid-template-columns: minmax(0, 1fr); }
   .stage { aspect-ratio: 6 / 5; }
 }
-@media (max-height: 560px) { .deck a { position: static; } }
+@media (max-height: 560px) { .deck .card { position: static; } }
 
 /* Motion on the original artwork only. The full picture is the default; motion.js adds .live. */
 .stage { position: relative; overflow: hidden; container-type: size; }
@@ -199,9 +204,21 @@ footer a:focus-visible { outline-color: #fff; }
 
 /* Point of sale: the illustrated bowl, with its chopsticks, and the drink turn gently while the receipt prints. The terminal stays still */
 .s-pos .turn { border-radius: 50%; transition: rotate 2s cubic-bezier(.3, 0, .15, 1) .2s; }
-.s-pos .stick { inset: 0; border-radius: 0; transform-origin: 9.8% 42.14%; /* centre of the bowl */ background: url(assets/cover-pos.jpg) 0 0 / 100% 100%; }
+.s-pos .stick { border-radius: 0; background: url(assets/pos-sticks.jpg) 0 0 / 100% 100%; transform-origin: 21.83% 123.58%; /* centre of the bowl */ }
 .anim .s-pos:not(.live) .turn { rotate: -30deg; transition: none; }
-.s-pos .paper { background: #fff; clip-path: inset(100% 0 0); transition: clip-path 1s steps(12) 1.4s; }
+/* Dishes and drinks on the screen ripple when tapped; the areas sit outside the link to the case study */
+.keys:not(.front) { position: absolute; left: 50%; top: 50%; width: max(100cqw, 160.2cqh); aspect-ratio: 1920 / 1215; translate: -50% -50%; }
+.keys i { position: absolute; pointer-events: auto; cursor: pointer; touch-action: manipulation; }
+.keys i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 84%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: #e8781a73; opacity: 0; }
+.anim .live .keys .auto::after { animation: tap .5s ease-out calc(.4s + var(--n) * .45s); }
+.anim .live .keys i.tapped::after { animation: tapped .5s ease-out; }
+.keys:not(.front) i::after { top: 32%; }
+.keys:not(.front) i:nth-child(n + 9)::after { top: 55%; }
+.keys.front i::after { top: 38.6%; width: 78%; background: #0a66ff59; }
+.anim .live .keys.front .auto::after { animation-delay: calc(1.4s + var(--n) * .45s); }
+@keyframes tap { 0% { transform: scale(.2); opacity: 0; } 40% { opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
+@keyframes tapped { 0% { transform: scale(.2); opacity: 0; } 40% { opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
+.s-pos .paper { background: #fff; clip-path: inset(100% 0 0); transition: clip-path 1s steps(12) 1.9s; }
 .anim .s-pos:not(.live) .paper { clip-path: inset(0); transition: none; }
 
 /* Shinobi: both ninjas make a short dash forwards with a motion blur, the trolley first and the parcel after it */
@@ -229,6 +246,26 @@ footer a:focus-visible { outline-color: #fff; }
     83%, 100% { filter: none; }
   }
 }
+
+/* Shinobi: a working copy of the designed search bar, floating above the home page screen.
+   .over covers the same area as the picture, but sits outside the link to the case study. */
+.over { position: absolute; inset: 0 0 0 calc(100% * 5 / 13); container-type: size; pointer-events: none; }
+/* one group in the middle: the bar (44px), clear space (--gap), then the whole screen as large as fits */
+.s-shinobi, .over { --gap: clamp(14px, 4cqh, 26px); --sw: min(64cqw, (100cqh - 76px - var(--gap)) * 1.0976); }
+.front { position: absolute; left: 50%; top: calc(50% + 22px + var(--gap) / 2); width: var(--sw); height: auto; aspect-ratio: 1440 / 1312; translate: -50% -50%; border-radius: calc(var(--sw) * .035); }
+.find { --w: max(290px, 46cqw); position: absolute; left: calc(50cqw - var(--w) / 2); top: calc(50cqh - var(--sw) * .4556 - 22px - var(--gap) / 2); width: var(--w); height: 44px; pointer-events: auto; transition: transform .6s cubic-bezier(.2, .8, .2, 1), opacity .3s; }
+.anim .over:not(.live) .find { transform: translateY(24px) scale(.9); opacity: 0; transition: none; }
+.find input { width: 100%; height: 44px; padding: 0 88px 0 18px; border: 0; border-radius: 22px; background: #f7f7f7 url(assets/shinobi-search.png) right / auto 100% no-repeat; box-shadow: inset 0 0 0 1px #dcdcdc, 0 8px 24px #14233b2e; color: #14233b; font: 16px var(--sans); appearance: none; }
+.find input::placeholder { color: #5c5c5c; opacity: 1; font-size: 13px; }
+.find input::-webkit-search-cancel-button { display: none; }
+.find input:focus { outline: 3px solid #0a66ff; outline-offset: 1px; }
+.find > button { position: absolute; right: 4px; top: 4px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.find > button:focus-visible { outline: 3px solid #0a66ff; outline-offset: 2px; }
+.find p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* while searching, the categories that do not match step back */
+.keys.front i::before { content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; transition: opacity .25s; }
+.keys.front i.miss::before { opacity: .78; }
+@media (max-width: 760px) { .over { inset: 0 0 auto; aspect-ratio: 6 / 5; } }
 
 /* Dashboard: the menu rows slide into the table one by one */
 .s-dash .sheet { background: #fff; }

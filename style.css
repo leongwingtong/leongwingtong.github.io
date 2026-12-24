@@ -224,6 +224,7 @@ footer a:focus-visible { outline-color: #fff; }
 .wipe .after { clip-path: inset(0 0 0 calc((1 - clamp(0, (var(--p) - .15) / .6, 1)) * 100%)); }
 
 @media (max-width: 760px) {
+  .path { position: static; }
   .deck a { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: 0; }
   .deck .say { order: 2; }
   .till { grid-template-columns: minmax(0, 1fr); }

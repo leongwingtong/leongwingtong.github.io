@@ -182,16 +182,16 @@ footer a:focus-visible { outline-color: #fff; }
 
 /* Motion on the original artwork only. The full picture is the default; motion.js adds .live. */
 .stage { position: relative; overflow: hidden; container-type: size; }
-/* TCG: the screens rise in order and the chart draws itself */
+/* TCG: all four screens slide in together, 1 and 3 from above, 2 and 4 from below, then the chart draws itself */
 .s-tcg { background: #0a70c4; }
 .s-tcg .back { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.rise { position: absolute; left: 50%; top: 50%; width: min(91cqw, 155cqh); aspect-ratio: 1636 / 904; transform: translate(-50%, -50%); }
-.rise img { position: absolute; max-width: none; transition: transform .8s cubic-bezier(.2, 1.15, .4, 1) calc(.15s + var(--n) * .16s); }
-.rise img[src$=jpg] { border-radius: 7% / 3.2%; }
+.rise { position: absolute; left: 50%; top: 50%; width: min(84cqw, 128cqh); aspect-ratio: 966 / 634; transform: translate(-50%, -50%); }
+.rise img { position: absolute; max-width: none; border-radius: 18% / 7.8%; transition: transform 1s cubic-bezier(.2, .8, .2, 1) .15s; }
 /* a plain strip slides off the chart to reveal the line */
-.rise i { position: absolute; left: 1.36%; top: 24.14%; width: 23.19%; height: 12.21%; background: linear-gradient(#f3f7fa, #fafafa 41%, #faf7e8); clip-path: inset(0 0 0 100%); transition: transform .8s cubic-bezier(.2, 1.15, .4, 1) .15s, clip-path 1.2s cubic-bezier(.5, 0, .3, 1) 1.1s; }
-.anim .s-tcg:not(.live) .rise img { transform: translateY(150%); transition: none; }
-.anim .s-tcg:not(.live) .rise i { transform: translateY(1180%); clip-path: inset(0); transition: none; }
+.rise i { position: absolute; left: 25.47%; top: 23.66%; width: 27.23%; height: 15.3%; background: linear-gradient(#f2f6f9, #f6f4e8); clip-path: inset(0 0 0 100%); transition: transform 1s cubic-bezier(.2, .8, .2, 1) .15s, clip-path 1.2s cubic-bezier(.5, 0, .3, 1) .8s; }
+.anim .s-tcg:not(.live) .rise img { transform: translateY(16%); transition: none; }
+.anim .s-tcg:not(.live) .rise img:nth-of-type(odd) { transform: translateY(-16%); }
+.anim .s-tcg:not(.live) .rise i { transform: translateY(calc(16% * 611 / 97)); clip-path: inset(0); transition: none; }
 /* The other covers: .art is the whole cover, with moving pieces of it placed on top */
 .art { position: absolute; left: 50%; top: 50%; width: max(100cqw, 160.2cqh); translate: -50% -50%; }
 .art > img:first-child { width: 100%; }

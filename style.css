@@ -28,7 +28,7 @@ p { margin: 0 0 1em; max-width: 66ch; text-wrap: pretty; }
 /* Header */
 header { padding: 18px max(5vw, 20px); background: var(--top, #fff); }
 header .wrap { display: flex; align-items: center; justify-content: space-between; }
-header img { width: 38px; height: 45px; }
+header img { width: 41px; height: 48px; margin: -1.5px 0 -1.5px -1.5px; }
 nav { display: flex; gap: clamp(16px, 3vw, 36px); }
 nav a { text-decoration: none; font-weight: 500; padding: 10px 0; }
 nav a:hover, nav [aria-current] { text-decoration: underline; }
@@ -204,12 +204,14 @@ footer a:focus-visible { outline-color: #fff; }
 .anim [data-at], .anim [data-until] { opacity: 0; transition: opacity .3s, transform .3s; }
 .anim .on { opacity: 1; }
 
-/* TCG: scattered cards gather into one phone */
-.gather { margin-top: 0; }
-.gather .pin { justify-content: flex-start; padding-top: 5vh; }
-.table { --g: clamp(0, (var(--p) - .15) / .5, 1); position: relative; width: 100%; height: 74vh; }
-.table .phone { position: absolute; left: 50%; top: 0; height: 100%; width: auto; max-width: none; transform: translate(-50%, calc((1 - var(--g)) * 90vh)); }
-.table .card { position: absolute; left: 50%; top: 40%; --w: clamp(104px, 15vw, 210px); width: var(--w); opacity: calc((1 - var(--g)) * 5); transform: translate(-50%, -50%) translate(calc(var(--x) * min(var(--w) * 1.2, 30vw) * (1 - var(--g))), calc(var(--y) * (1 - var(--g)))) rotate(calc(var(--r) * (1 - var(--g)))) scale(calc(1 - .7 * var(--g))); }
+/* TCG, as on the first portfolio: three tilted cards under the project details slip behind the phone as it rises.
+   --w is the card width, --h the phone height, --g how far the cards have gathered. */
+.gather, .case .intro { margin-top: -1px; } /* no hairline between the tinted sections */
+.anim .gather { height: 220vh; }
+.gather .pin { justify-content: flex-start; padding-top: 0; }
+.table { --g: clamp(0, (var(--p) - .04) / .76, 1); --w: max(98px, min(16.5vw, 28vh, 222px)); --h: min(84vh, 860px); position: relative; width: 100%; height: calc(var(--h) + 8vh); }
+.table .phone { position: absolute; z-index: 1; left: 50%; top: 8vh; height: var(--h); width: auto; max-width: none; transform: translate(-50%, calc((1 - var(--g)) * (var(--w) * 2.45 - 2vh))); }
+.table .card { position: absolute; left: 50%; top: calc(8vh + var(--h) * .5); width: var(--w); transform: translate(-50%, -50%) translate(calc(var(--x) * min(var(--w) * 1.52, 32vw) * (1 - var(--g))), calc((var(--w) * (1.08 + var(--y)) - 8vh - var(--h) * .5) * (1 - var(--g)))) rotate(calc(var(--r) * (1 - var(--g)))) scale(calc(1 - .1 * var(--g))); }
 
 /* Before and after, wiped by scrolling */
 .wipe .pair { position: relative; height: min(70vh, 700px); aspect-ratio: var(--ratio); max-width: 100%; }

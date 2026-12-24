@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leong Wing Tong, Product Designer in Singapore</title>
 <meta name="description" content="Senior product designer in Singapore working on marketplaces, e-commerce and point-of-sale products.">
+<meta name="robots" content="noimageindex">
 <meta property="og:title" content="Leong Wing Tong, Product Designer in Singapore">
 <meta property="og:description" content="Senior product designer in Singapore working on marketplaces, e-commerce and point-of-sale products.">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=Space+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="home">
@@ -29,29 +30,32 @@
     <img src="assets/sticker-box.png" width="916" height="737" alt="Parcel sticker: gets work delivered">
     <img src="assets/sticker-compass.png" width="772" height="798" alt="Compass sticker: navigates through ambiguity">
   </div>
+  <p class="hint">The stickers move. Try dragging one.</p>
 </div></section>
 <section class="band" id="work"><div class="wrap">
   <h2>Featured work</h2>
-  <div class="work">
-<a href="work/tcg-unite.html"><img src="assets/cover-tcg.jpg" width="1920" height="1200" alt="TCG Unite app screens with its mascots" loading=lazy>
-  <h3>TCG Unite app</h3><p>A marketplace and collection app for trading card collectors</p><p class="result">6,000+ sign-ups at launch, zero scam incidents</p></a>
-<a href="work/pos-app.html"><img src="assets/cover-pos.jpg" width="1920" height="1215" alt="Point-of-sale terminal showing a food menu, surrounded by dishes" loading=lazy>
-  <h3>Otopos point of sale</h3><p>Faster checkout for cashiers under pressure</p><p class="result">20% less cashier task time in usability testing</p></a>
-<a href="work/shinobi-cart.html"><img src="assets/cover-shinobi.jpg" width="1920" height="1200" alt="Shinobi Cart web pages with ninja mascots" loading=lazy>
-  <h3>Shinobi Cart website</h3><p>Buying and shipping from Japan, made as familiar as any online shop</p><p class="result">In development</p></a>
-<a href="work/pos-dashboard.html"><img src="assets/cover-dashboard.jpg" width="1920" height="1200" alt="Point-of-sale dashboard product list" loading=lazy>
-  <h3>Otopos dashboard</h3><p>One menu system for restaurants with many outlets</p><p class="result">50% less task time in testing</p></a>
+  <div class="deck">
+<a href="work/tcg-unite.html" style="--i:0;--c:var(--sky)"><div class="say"><h3>TCG Unite app</h3><p>A marketplace and collection app for trading card collectors</p><p class="result">6,000+ sign-ups at launch, zero scam incidents</p></div><img src="assets/cover-tcg.jpg" width="1920" height="1200" alt="TCG Unite app screens with its mascots" loading=lazy></a>
+<a href="work/pos-app.html" style="--i:1;--c:#fbdcae"><div class="say"><h3>Otopos point of sale</h3><p>Faster checkout for cashiers under pressure</p><p class="result">20% less cashier task time in usability testing</p></div><img src="assets/cover-pos.jpg" width="1920" height="1215" alt="Point-of-sale terminal showing a food menu, surrounded by dishes" loading=lazy></a>
+<a href="work/shinobi-cart.html" style="--i:2;--c:var(--pink)"><div class="say"><h3>Shinobi Cart website</h3><p>Buying and shipping from Japan, made as familiar as any online shop</p><p class="result">In development</p></div><img src="assets/cover-shinobi.jpg" width="1920" height="1200" alt="Shinobi Cart web pages with ninja mascots" loading=lazy></a>
+<a href="work/pos-dashboard.html" style="--i:3;--c:#fdebd0"><div class="say"><h3>Otopos dashboard</h3><p>One menu system for restaurants with many outlets</p><p class="result">50% less task time in testing</p></div><img src="assets/cover-dashboard.jpg" width="1920" height="1200" alt="Point-of-sale dashboard product list" loading=lazy></a>
   </div>
 </div></section>
 <section class="band yellow"><div class="wrap">
-  <h2>Experience</h2>
-  <ul class="jobs">
+  <div class="till">
+    <h2>Experience</h2>
+    <div class="printer"><div class="slot"></div><div class="feed"><div class="receipt">
+      <p>LEONG WING TONG<br>Product Designer, Singapore</p>
+      <ul class="jobs">
   <li><b>Senior Product Designer (Freelance)</b><span>SumiX</span><span>Jan 2026 – May 2026</span></li>
   <li><b>Senior Product Designer</b><span>TCG Unite</span><span>Jul 2024 – Oct 2025</span></li>
   <li><b>Product Design Lead</b><span>A5Tec (Fei Siong Group)</span><span>Jan 2022 – Oct 2023</span></li>
   <li><b>UI/UX Designer</b><span>EY Digital</span><span>2018 – 2021</span></li>
   <li><b>UI/UX Designer</b><span>Adelphi Digital</span><span>2017 – 2018</span></li>
 </ul>
+      <p class="total"><span>TOTAL</span><span>8+ YEARS</span></p>
+    </div></div></div>
+  </div>
 </div></section>
 </main>
 <footer id="contact" class="band"><div class="wrap">
@@ -59,5 +63,6 @@
   <a class="mail" href="mailto:leongwingtong@gmail.com">leongwingtong@gmail.com</a>
   <div class="end"><span>© 2026 Leong Wing Tong</span><a href="https://www.linkedin.com/in/wing-tong-leong/">LinkedIn</a></div>
 </div></footer>
+<script src="anime.min.js"></script><script src="motion.js"></script>
 </body>
 </html>

@@ -181,9 +181,66 @@ footer a:focus-visible { outline-color: #fff; }
 @media (max-height: 560px) { .deck a { position: static; } }
 
 /* Motion on the original artwork only. The full picture is the default; motion.js adds .live. */
-.stage { position: relative; overflow: hidden; }
-.stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: var(--at); transition: transform 1.8s cubic-bezier(.3, 0, .15, 1) .15s; }
-.anim .stage:not(.live) img { transform: scale(1.9); transition: none; }
+.stage { position: relative; overflow: hidden; container-type: size; }
+/* TCG: the screens rise in order and the chart draws itself */
+.s-tcg { background: #0a70c4; }
+.s-tcg .back { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rise { position: absolute; left: 50%; top: 50%; width: min(84cqw, 128cqh); aspect-ratio: 966 / 634; transform: translate(-50%, -50%); }
+.rise img { position: absolute; max-width: none; border-radius: 18% / 7.8%; transition: transform .8s cubic-bezier(.2, 1.15, .4, 1) calc(.15s + var(--n) * .16s); }
+/* a plain strip slides off the chart to reveal the line */
+.rise i { position: absolute; left: 25.47%; top: 23.66%; width: 27.23%; height: 15.3%; background: linear-gradient(#f2f6f9, #f6f4e8); clip-path: inset(0 0 0 100%); transition: transform .8s cubic-bezier(.2, 1.15, .4, 1) .31s, clip-path 1.2s cubic-bezier(.5, 0, .3, 1) 1.1s; }
+.anim .s-tcg:not(.live) .rise img { transform: translateY(150%); transition: none; }
+.anim .s-tcg:not(.live) .rise i { transform: translateY(calc(150% * 611 / 97)); clip-path: inset(0); transition: none; }
+/* The other covers: .art is the whole cover, with moving pieces of it placed on top */
+.art { position: absolute; left: 50%; top: 50%; width: max(100cqw, 160.2cqh); translate: -50% -50%; }
+.art > img:first-child { width: 100%; }
+.art b, .art i, .art > img:not(:first-child) { position: absolute; max-width: none; }
+
+/* Point of sale: three dishes are tapped, then the receipt prints */
+.s-pos .art { transform-origin: 56% 52%; transition: transform 1.3s cubic-bezier(.4, 0, .15, 1) 2.7s; }
+.s-pos b { border-radius: 8%; }
+.s-pos .tap { border-radius: 50%; background: #e8781a73; opacity: 0; }
+.anim .s-pos.live b { animation: press .45s ease-out calc(.5s + var(--n) * .45s); }
+.anim .s-pos.live .tap { animation: tap .5s ease-out calc(.4s + var(--n) * .45s); }
+.s-pos .paper { background: #fff; clip-path: inset(100% 0 0); transition: clip-path 1s steps(12) 1.8s; }
+.anim .s-pos:not(.live) .art { transform: scale(1.5); transition: none; }
+.anim .s-pos:not(.live) .paper { clip-path: inset(0); transition: none; }
+@keyframes press { 35% { transform: scale(.9); } 70% { transform: scale(1.08); } }
+@keyframes tap { 0% { transform: scale(.2); opacity: 0; } 40% { opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
+
+/* Shinobi: both ninjas dash in forwards from the left with a motion blur, the trolley first and the parcel after it */
+/* narrower than the other covers, so both ninjas fit; the cover's edges are this same pink */
+.s-shinobi { background: #fcd8f2; }
+.s-shinobi .art { width: 118cqw; }
+.art svg { position: absolute; }
+.trolley { transition: transform .9s cubic-bezier(.3, .6, .15, 1) .25s; }
+.parcel { transition: transform .6s cubic-bezier(.2, .6, .15, 1) .85s; }
+.anim .live .trolley { animation: dash .9s .25s backwards; }
+.anim .live .parcel { animation: dash .6s .85s backwards; }
+.anim .s-shinobi:not(.live) .trolley { transform: translateX(-640%); transition: none; }
+.anim .s-shinobi:not(.live) .parcel { transform: translateX(-160%); transition: none; }
+@keyframes dash {
+  0%, 38% { filter: url(#dash4); }
+  39%, 54% { filter: url(#dash3); }
+  55%, 68% { filter: url(#dash2); }
+  69%, 82% { filter: url(#dash1); }
+  83%, 100% { filter: none; }
+}
+
+/* the blur is in pixels, so small cards get a lighter one */
+@media (max-width: 900px) {
+  @keyframes dash {
+    0%, 54% { filter: url(#dash2); }
+    55%, 82% { filter: url(#dash1); }
+    83%, 100% { filter: none; }
+  }
+}
+
+/* Dashboard: the menu rows slide into the table one by one */
+.s-dash .sheet { background: #fff; }
+.rows { position: absolute; inset: 0; clip-path: inset(0 17.5% 0 28.1%); }
+.rows b { transition: transform .6s cubic-bezier(.2, .8, .2, 1) calc(.25s + var(--n) * .1s), opacity .3s calc(.25s + var(--n) * .1s); }
+.anim .s-dash:not(.live) .rows b { transform: translateX(45%); opacity: 0; transition: none; }
 .anim figure img { transition: transform .9s cubic-bezier(.2, .7, .2, 1), opacity .6s; }
 .anim figure:not(.live) img { transform: translateY(48px) scale(.96); opacity: 0; }
 .anim .two figure:nth-child(2) img { transition-delay: .15s; }

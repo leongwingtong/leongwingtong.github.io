@@ -4,9 +4,12 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = n => Math.min(1, Math.max(0, n));
 
+  document.documentElement.classList.add('js');
+
   if (!calm) {
     document.documentElement.classList.add('anim');
     const stories = [...document.querySelectorAll('.story')];
+    const scenes = [...document.querySelectorAll('.stage, .cut')];
     const printer = document.querySelector('.printer');
     let queued = false;
 
@@ -20,6 +23,13 @@
           el.classList.toggle('on', p >= (el.dataset.at || 0) && p < (el.dataset.until || 2));
         }
       }
+      // Project scenes play once half in view, and reset after they have left.
+      for (const s of scenes) {
+        const box = s.getBoundingClientRect();
+        const seen = Math.min(box.bottom, innerHeight) - Math.max(box.top, 0);
+        if (seen >= box.height / 2) s.classList.add('live');
+        else if (seen <= 0) s.classList.remove('live');
+      }
       if (printer) {
         const top = printer.getBoundingClientRect().top;
         const p = clamp((innerHeight * 0.85 - top) / (innerHeight * 0.5));
@@ -29,7 +39,78 @@
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
     addEventListener('scroll', queue, { passive: true });
     addEventListener('resize', queue);
+    addEventListener('load', queue);
     draw();
+  }
+
+  // The clicked project card grows into its case study.
+  const works = document.querySelectorAll('.deck a');
+  works.forEach(a => a.addEventListener('click', () => {
+    works.forEach(w => { w.style.viewTransitionName = w === a ? 'work' : ''; });
+  }));
+
+  const money = cents => (cents / 100).toFixed(2);
+
+  // POS: a working cart
+  const cart = document.querySelector('.cart');
+  if (cart) {
+    const lines = [...cart.querySelectorAll('li')].map(el => ({ el, price: Math.round(el.dataset.price * 100), qty: 1 }));
+    const pay = cart.querySelector('.pay'), said = cart.querySelector('.said'), swipe = cart.querySelector('input');
+    let total = 0;
+    const show = (text = '') => {
+      total = 0;
+      for (const l of lines) {
+        total += l.price * l.qty;
+        l.el.querySelector('.qty').textContent = l.qty;
+        l.el.querySelector('.sum').textContent = money(l.price * l.qty);
+        l.el.classList.toggle('none', !l.qty);
+      }
+      cart.querySelector('.total').textContent = money(total);
+      pay.disabled = swipe.disabled = !total;
+      swipe.value = 0;
+      said.textContent = text;
+    };
+    const empty = text => { lines.forEach(l => { l.qty = 0; }); show(text); };
+    lines.forEach(l => l.el.addEventListener('click', e => {
+      const b = e.target.closest('[data-add]');
+      if (b) { l.qty = Math.min(99, Math.max(0, l.qty + Number(b.dataset.add))); show(); }
+    }));
+    swipe.addEventListener('change', () => { if (swipe.value > 90) empty('Order cleared'); else swipe.value = 0; });
+    pay.addEventListener('click', () => empty(`Paid ${money(total)}. Next customer, please.`));
+    show();
+  }
+
+  // Dashboard: prices wait until they are synced
+  const sync = document.querySelector('.sync');
+  if (sync) {
+    const go = sync.querySelector('.pay'), said = sync.querySelector('.said'), out = sync.querySelector('output');
+    const pos = [...sync.querySelectorAll('.pos label')].map(el => ({ el, live: 500, box: el.querySelector('input') }));
+    const count = n => `${n} terminal${n > 1 ? 's' : ''}`;
+    let price = 500;
+    const waiting = () => pos.filter(t => t.box.checked && t.live !== price);
+    const show = () => {
+      const wait = waiting();
+      out.textContent = money(price);
+      for (const t of pos) {
+        const w = wait.includes(t);
+        t.el.classList.toggle('waiting', w);
+        t.el.querySelector('b').textContent = money(t.live);
+        t.el.querySelector('small').textContent = w ? 'Not synced' : 'Live';
+      }
+      go.disabled = !wait.length;
+      go.textContent = wait.length ? `Sync ${count(wait.length)}` : 'Nothing to sync';
+    };
+    sync.addEventListener('click', e => {
+      const b = e.target.closest('[data-add]');
+      if (b) { price = Math.min(990, Math.max(100, price + Number(b.dataset.add))); said.textContent = ''; show(); }
+    });
+    sync.addEventListener('change', () => { said.textContent = ''; show(); });
+    go.addEventListener('click', () => {
+      const wait = waiting(), to = price;
+      wait.forEach((t, i) => setTimeout(() => { t.live = to; show(); }, calm ? 0 : i * 160));
+      said.textContent = `${money(to)} is now live on ${count(wait.length)}`;
+    });
+    show();
   }
 
   // Stickers land on the page, then can be dragged and thrown with a mouse or trackpad.

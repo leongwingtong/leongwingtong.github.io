@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Otopos dashboard, Leong Wing Tong</title>
 <meta name="description" content="One menu system for restaurants with many outlets. A case study by Leong Wing Tong.">
+<meta name="robots" content="noimageindex">
 <meta property="og:title" content="Otopos dashboard, Leong Wing Tong">
 <meta property="og:description" content="One menu system for restaurants with many outlets. A case study by Leong Wing Tong.">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=Space+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body class="case" style="--tint:#fbdcae">
@@ -35,6 +36,12 @@
     <figure><img src="../assets/dash-journey.jpg" width="1800" height="1135" alt="Journey map for updating prices by CSV, with frustration peaking when checking the imported menu" loading=lazy><figcaption>Updating prices by CSV, before the redesign</figcaption></figure>
   </div>
 </section>
+<section class="story ripple"><div class="pin">
+<div class="swap"><p class="cap" data-until=".25">One dish, twelve outlets</p><p class="cap" data-at=".25">Change the price once. Local prices stay.</p></div>
+<div class="master"><span>Fishball noodles, master price</span><span class="swap"><span data-until="0.25" aria-hidden="true">5.30</span><span data-at="0.25" class="">5.50</span></span></div>
+<div class="outlets"><div><small>Outlet 1</small><span class="swap"><span data-until="0.335" aria-hidden="true">5.30</span><span data-at="0.335" class="new">5.50</span></span></div><div><small>Outlet 2</small><span class="swap"><span data-until="0.37" aria-hidden="true">5.30</span><span data-at="0.37" class="new">5.50</span></span></div><div><small>Outlet 3</small><span class="swap"><span data-until="0.405" aria-hidden="true">5.30</span><span data-at="0.405" class="new">5.50</span></span></div><div><small>Outlet 4</small><span class="swap"><span data-until="0.44" aria-hidden="true">5.30</span><span data-at="0.44" class="new">5.50</span></span></div><div><small>Outlet 5</small><span class="swap"><span data-until="0.475" aria-hidden="true">5.30</span><span data-at="0.475" class="new">5.50</span></span></div><div><small>Outlet 6</small><span class="swap"><span data-until="0.51" aria-hidden="true">5.30</span><span data-at="0.51" class="new">5.50</span></span></div><div class="own"><small>Outlet 7, own price</small><span class="swap"><span>5.80</span></span></div><div><small>Outlet 8</small><span class="swap"><span data-until="0.58" aria-hidden="true">5.30</span><span data-at="0.58" class="new">5.50</span></span></div><div><small>Outlet 9</small><span class="swap"><span data-until="0.615" aria-hidden="true">5.30</span><span data-at="0.615" class="new">5.50</span></span></div><div><small>Outlet 10</small><span class="swap"><span data-until="0.65" aria-hidden="true">5.30</span><span data-at="0.65" class="new">5.50</span></span></div><div><small>Outlet 11</small><span class="swap"><span data-until="0.685" aria-hidden="true">5.30</span><span data-at="0.685" class="new">5.50</span></span></div><div><small>Outlet 12</small><span class="swap"><span data-until="0.72" aria-hidden="true">5.30</span><span data-at="0.72" class="new">5.50</span></span></div></div>
+<p class="note">Illustration with sample prices</p>
+</div></section>
 <section class="part">
   <h2>Shared categories, local prices</h2>
   <div><p>After exploring several approaches, including tagging individual items, we chose master categories shared across selected outlets. A group of products can be updated together, which matches how brand managers request changes.</p><p>Each product has a default price and a list of the terminals using it. Outlets can override the price or hide the product. This cut the categories to manage by 70% and eliminated CSV-related errors.</p></div>
@@ -62,5 +69,6 @@
   <a class="mail" href="mailto:leongwingtong@gmail.com">leongwingtong@gmail.com</a>
   <div class="end"><span>© 2026 Leong Wing Tong</span><a href="https://www.linkedin.com/in/wing-tong-leong/">LinkedIn</a></div>
 </div></footer>
+<script src="../motion.js"></script>
 </body>
 </html>

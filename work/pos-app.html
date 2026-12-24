@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Otopos point of sale, Leong Wing Tong</title>
 <meta name="description" content="Faster checkout for cashiers under pressure. A case study by Leong Wing Tong.">
+<meta name="robots" content="noimageindex">
 <meta property="og:title" content="Otopos point of sale, Leong Wing Tong">
 <meta property="og:description" content="Faster checkout for cashiers under pressure. A case study by Leong Wing Tong.">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=Space+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body class="case" style="--tint:#fbdcae">
@@ -39,14 +40,19 @@
   <h2>Working through outages</h2>
   <div><p>Internet and electricity outages regularly paralysed service. I designed the app around a local-first architecture: data is stored on the Android device, so it keeps working offline and syncs to the cloud when the connection is stable.</p></div>
 </section>
+<section class="story offline"><div class="pin">
+<div class="swap"><p class="cap" data-until=".22">The internet is up</p><p class="cap" data-at=".22" data-until=".72">The internet drops. Orders don’t.</p><p class="cap" data-at=".72">Back online, everything syncs</p></div>
+<div class="panel"><strong>Orders</strong><ul><li data-at="0.12"><span>Laksa</span><span class="swap"><span data-until="0.16" aria-hidden="true">Saved on device</span><span data-at="0.16" class="synced">Synced</span></span></li><li data-at="0.3"><span>Fishball noodles</span><span class="swap"><span data-until="0.78" aria-hidden="true">Saved on device</span><span data-at="0.78" class="synced">Synced</span></span></li><li data-at="0.42"><span>Meatball noodles</span><span class="swap"><span data-until="0.78" aria-hidden="true">Saved on device</span><span data-at="0.78" class="synced">Synced</span></span></li><li data-at="0.54"><span>Curry rice</span><span class="swap"><span data-until="0.78" aria-hidden="true">Saved on device</span><span data-at="0.78" class="synced">Synced</span></span></li></ul></div>
+<p class="note">Illustration of the local-first design</p>
+</div></section>
 <section class="part">
   <h2>Recognition over recall</h2>
   <div><p>I replaced text labels with images and icons, added multiple languages and increased font sizes. Display labels match the physical menu numbers customers use to order.</p><p>To reduce hand travel, steppers moved onto the cart items. “Clear all” became a deliberate swipe to delete, and the clustered payment buttons were separated into distinct targets.</p></div>
-  <div class="shots two">
-    <figure><img src="../assets/pos-cart-before.png" width="960" height="1228" alt="Original cart with a dense grid of grey buttons" loading=lazy><figcaption>Before: clustered buttons</figcaption></figure>
-    <figure><img src="../assets/pos-cart-after.png" width="960" height="1228" alt="Redesigned cart with a stepper on the item and one large payment button" loading=lazy><figcaption>After: controls on the item, one clear payment button</figcaption></figure>
-  </div>
 </section>
+<section class="story wipe"><div class="pin">
+<div class="swap"><p class="cap" data-until=".45">Before: clustered buttons</p><p class="cap" data-at=".45">After: controls on the item, one clear payment button</p></div>
+<div class="pair" style="--ratio:960/1228"><img src="../assets/pos-cart-before.png" width="960" height="1228" alt="Original cart with a dense grid of grey buttons" loading=lazy><img class="after" src="../assets/pos-cart-after.png" width="960" height="1228" alt="Redesigned cart with a stepper on the item and one large payment button" loading=lazy></div>
+</div></section>
 <section class="part">
   <h2>Testing two ways to choose options</h2>
   <div><p>I tested two layouts for multiple product options with five cashiers: step by step, and one scrolling page. Step by step felt organised, but the single page was significantly faster. It needed fewer taps and never made cashiers wait for a screen change.</p></div>
@@ -70,5 +76,6 @@
   <a class="mail" href="mailto:leongwingtong@gmail.com">leongwingtong@gmail.com</a>
   <div class="end"><span>© 2026 Leong Wing Tong</span><a href="https://www.linkedin.com/in/wing-tong-leong/">LinkedIn</a></div>
 </div></footer>
+<script src="../motion.js"></script>
 </body>
 </html>

@@ -88,11 +88,151 @@
     });
   }
 
+  // Each sticker plays its own little movement on hover, or once after a tap.
+  document.querySelectorAll('.stickers > *').forEach(s => {
+    let over = false;
+    const play = () => { if (!calm) s.classList.add('play'); };
+    s.addEventListener('pointerenter', e => { over = e.pointerType !== 'touch'; if (over) play(); });
+    s.addEventListener('pointerleave', () => { over = false; });
+    s.addEventListener('pointerup', e => { if (e.pointerType === 'touch') play(); });
+    s.addEventListener('animationiteration', () => { if (!over) s.classList.remove('play'); });
+  });
+
+  // Footer icons: four solid boxes that fall, tumble, knock into each other and settle on the line.
+  // A mouse can pick them up and throw them; a tap makes one hop.
+  const pile = document.querySelector('.drop');
+  if (pile && !calm) {
+    const room = pile.parentElement, icons = [...pile.children];
+    let bodies = [], floor = 0, left = 0, right = 0, frame = 0, before = 0, quiet = 0, held = null, wide = 0;
+    const corners = b => {
+      const c = Math.cos(b.a), s = Math.sin(b.a);
+      return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [b.x + i * b.w * c - j * b.h * s, b.y + i * b.w * s + j * b.h * c]);
+    };
+    // Push two bodies (or one and a wall) apart at a point; n points from a to b.
+    const hit = (a, b, [px, py], [nx, ny], share) => {
+      const ax = px - a.x, ay = py - a.y, bx = b ? px - b.x : 0, by = b ? py - b.y : 0;
+      const vx = (b ? b.vx - b.va * by : 0) - (a.vx - a.va * ay), vy = (b ? b.vy + b.va * bx : 0) - (a.vy + a.va * ax);
+      const vn = vx * nx + vy * ny;
+      if (vn >= 0) return;
+      const mass = (x, y) => 1 / a.m + (ax * y - ay * x) ** 2 / a.i + (b ? 1 / b.m + (bx * y - by * x) ** 2 / b.i : 0);
+      const j = -(1 + (vn < -140 ? .38 : 0)) * vn / mass(nx, ny) * share;
+      const tx = -ny, ty = nx, rub = Math.max(-.45 * j, Math.min(.45 * j, -(vx * tx + vy * ty) / mass(tx, ty) * share));
+      const ix = nx * j + tx * rub, iy = ny * j + ty * rub;
+      a.vx -= ix / a.m; a.vy -= iy / a.m; a.va -= (ax * iy - ay * ix) / a.i;
+      if (b) { b.vx += ix / b.m; b.vy += iy / b.m; b.va += (bx * iy - by * ix) / b.i; }
+    };
+    const wall = (b, n, depth) => {
+      const deep = corners(b).map(p => [p, depth(p)]).filter(([, d]) => d > 0);
+      deep.forEach(([p]) => hit(b, null, p, n, 1 / deep.length));
+      const most = Math.max(0, ...deep.map(([, d]) => d));
+      b.x -= n[0] * most * .5; b.y -= n[1] * most * .5;
+    };
+    const pair = (a, b) => {
+      if (Math.hypot(a.x - b.x, a.y - b.y) > a.r + b.r) return;
+      const A = corners(a), B = corners(b);
+      let depth = Infinity, n;
+      for (const t of [a.a, a.a + Math.PI / 2, b.a, b.a + Math.PI / 2]) {
+        let x = Math.cos(t), y = Math.sin(t);
+        if ((b.x - a.x) * x + (b.y - a.y) * y < 0) { x = -x; y = -y; }
+        const d = Math.max(...A.map(p => p[0] * x + p[1] * y)) - Math.min(...B.map(p => p[0] * x + p[1] * y));
+        if (d <= 0) return;
+        if (d < depth) { depth = d; n = [x, y]; }
+      }
+      const inside = (o, [x, y]) => {
+        const c = Math.cos(o.a), s = Math.sin(o.a), dx = x - o.x, dy = y - o.y;
+        return Math.abs(dx * c + dy * s) <= o.w + .5 && Math.abs(dy * c - dx * s) <= o.h + .5;
+      };
+      let points = [...B.filter(p => inside(a, p)), ...A.filter(p => inside(b, p))];
+      if (!points.length) points = [[(a.x + b.x) / 2, (a.y + b.y) / 2]];
+      points.forEach(p => hit(a, b, p, n, 1 / points.length));
+      const push = Math.max(0, depth - .3) * .4, k = a.m / (a.m + b.m);
+      a.x -= n[0] * push * (1 - k); a.y -= n[1] * push * (1 - k);
+      b.x += n[0] * push * k; b.y += n[1] * push * k;
+    };
+    const step = dt => {
+      for (const b of bodies) {
+        if (b === held) {
+          const reach = v => Math.max(-2600, Math.min(2600, v / .04));
+          b.vx = reach(b.to[0] - b.x); b.vy = reach(b.to[1] - b.y); b.va *= .97;
+        } else b.vy += 2400 * dt;
+        b.va *= .9985; b.vx *= .9995;
+        b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.va * dt;
+      }
+      bodies.forEach((a, i) => bodies.slice(i + 1).forEach(b => pair(a, b)));
+      for (const b of bodies) {
+        wall(b, [0, 1], p => p[1] - floor);
+        wall(b, [-1, 0], p => left - p[0]);
+        wall(b, [1, 0], p => p[0] - right);
+      }
+    };
+    const paint = () => bodies.forEach(b => { b.el.style.transform = `translate(${(b.x - b.home[0]).toFixed(2)}px, ${(b.y - b.home[1]).toFixed(2)}px) rotate(${b.a.toFixed(4)}rad)`; });
+    const tick = now => {
+      const time = Math.min(.034, (now - before) / 1000 || .016);
+      before = now;
+      for (let k = 0; k < 8; k++) step(time / 8);
+      paint();
+      quiet = !held && bodies.every(b => Math.hypot(b.vx, b.vy) < 14 && Math.abs(b.va) < .12) ? quiet + 1 : 0;
+      frame = quiet > 30 ? 0 : requestAnimationFrame(tick);
+    };
+    const wake = () => { quiet = 0; if (!frame) { before = performance.now(); frame = requestAnimationFrame(tick); } };
+    const start = () => {
+      icons.forEach(el => { el.style.transform = ''; });
+      const box = room.getBoundingClientRect(), row = icons[0].getBoundingClientRect();
+      wide = innerWidth;
+      floor = box.height; right = box.width;
+      left = innerWidth > 1000 ? row.left - box.left - 60 : 0;
+      bodies = icons.map((el, i) => {
+        const r = el.getBoundingClientRect(), w = r.width / 2, h = r.height / 2, m = w * h / 2500;
+        const home = [r.left - box.left + w, r.top - box.top + h];
+        return { el, w, h, m, i: m * (w * w + h * h) / 3, r: Math.hypot(w, h), home, x: home[0], y: -140 - i * 130,
+          a: Math.random() * 2.4 - 1.2, vx: Math.random() * 160 - 80, vy: 0, va: Math.random() * 9 - 4.5 };
+      });
+      held = null;
+      paint();
+      pile.classList.add('live');
+      wake();
+    };
+    const stop = () => { cancelAnimationFrame(frame); frame = 0; held = null; pile.classList.remove('live'); };
+    new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) stop();
+      else if (e.intersectionRatio >= .3 && !pile.classList.contains('live')) start();
+    }, { threshold: [0, .3] }).observe(pile);
+    addEventListener('resize', () => { if (pile.classList.contains('live') && innerWidth !== wide) start(); });
+
+    icons.forEach((el, i) => {
+      el.draggable = false;
+      const spot = e => { const box = room.getBoundingClientRect(); return [e.clientX - box.left, e.clientY - box.top]; };
+      let grip = [0, 0];
+      el.addEventListener('pointerdown', e => {
+        const b = bodies[i];
+        if (!b || e.pointerType === 'touch') return;
+        const [x, y] = spot(e);
+        grip = [b.x - x, b.y - y];
+        b.to = [b.x, b.y];
+        held = b;
+        el.setPointerCapture(e.pointerId);
+        el.classList.add('held');
+        wake();
+      });
+      el.addEventListener('pointermove', e => {
+        if (held !== bodies[i] || !held) return;
+        const [x, y] = spot(e);
+        held.to = [x + grip[0], y + grip[1]];
+      });
+      const free = () => { if (held === bodies[i]) held = null; el.classList.remove('held'); };
+      el.addEventListener('pointercancel', free);
+      el.addEventListener('pointerup', e => {
+        free();
+        if (e.pointerType === 'touch' && bodies[i]) { bodies[i].vy = -760; bodies[i].va = Math.random() * 14 - 7; wake(); }
+      });
+    });
+  }
+
   // Stickers land on the page, then can be dragged and thrown with a mouse or trackpad.
   // Touch keeps normal scrolling. The bounce comes from anime.js.
   const spring = !calm && window.anime ? anime.createSpring({ stiffness: 220, damping: 13 }) : null;
   let layer = 1;
-  document.querySelectorAll('.stickers img').forEach((s, i) => {
+  document.querySelectorAll('.stickers > *').forEach((s, i) => {
     const at = { x: 0, y: 0, size: 1 };
     let from = null, last = null, speed = [0, 0], move = null, edge = null;
     // Once picked up, a sticker cannot leave the visible screen, even while it glides or bounces.

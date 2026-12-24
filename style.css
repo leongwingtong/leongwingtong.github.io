@@ -83,7 +83,11 @@ nav a:hover, nav [aria-current] { text-decoration: underline; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 28px; margin-bottom: clamp(48px, 6vw, 88px); }
 .stats b { display: block; font: 400 clamp(56px, 7vw, 92px)/1 var(--serif); color: var(--blue); }
 .stats span { display: block; margin-top: 6px; max-width: 26ch; }
-.part { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(24px, 5vw, 72px); margin-top: clamp(56px, 7vw, 104px); }
+/* Title above its text in one centred reading column; pictures use the full width */
+.part { margin-top: clamp(56px, 7vw, 104px); }
+.stats, .part > h2, .part > div:not(.shots) { max-width: 760px; margin-inline: auto; }
+.part > h2 { margin-bottom: 18px; }
+.part > .shots { margin-top: 32px; }
 .part:first-of-type { margin-top: 0; }
 .part ul { margin: 0 0 1em; padding-left: 1.15em; }
 .part li + li { margin-top: 10px; }

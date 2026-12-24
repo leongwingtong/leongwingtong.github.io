@@ -215,9 +215,9 @@ footer a:focus-visible { outline-color: #fff; }
 .s-shinobi .art { width: 118cqw; }
 .art svg { position: absolute; }
 .trolley { transition: transform .9s cubic-bezier(.3, .6, .15, 1) .25s; }
-.parcel { transition: transform .6s cubic-bezier(.2, .6, .15, 1) .85s; }
+.parcel { transition: transform .6s cubic-bezier(.2, .6, .15, 1) .75s; }
 .anim .live .trolley { animation: dash .9s .25s backwards; }
-.anim .live .parcel { animation: dash .6s .85s backwards; }
+.anim .live .parcel { animation: dash .6s .75s backwards; }
 .anim .s-shinobi:not(.live) .trolley { transform: translateX(-640%); transition: none; }
 .anim .s-shinobi:not(.live) .parcel { transform: translateX(-160%); transition: none; }
 @keyframes dash {

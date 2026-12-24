@@ -55,6 +55,21 @@
   };
   document.querySelectorAll('.keys i').forEach(k => k.addEventListener('click', () => ripple(k)));
 
+  // The recorded checkout plays while it is on screen; a click pauses it. With "reduce motion" on it waits for a click.
+  const demo = document.querySelector('.demo');
+  if (demo) {
+    const film = demo.querySelector('video'), what = demo.getAttribute('aria-label').replace('Pause ', '');
+    let stopped = calm, near = false;
+    const update = () => {
+      demo.classList.toggle('paused', stopped);
+      demo.setAttribute('aria-label', (stopped ? 'Play ' : 'Pause ') + what);
+      if (near && !stopped) film.play().catch(e => { if (e.name === 'NotAllowedError') { stopped = true; update(); } });
+      else film.pause();
+    };
+    demo.addEventListener('click', () => { stopped = !stopped; update(); });
+    new IntersectionObserver(([e]) => { near = e.isIntersecting; update(); }, { threshold: .4 }).observe(demo);
+  }
+
   // Shinobi search works with the categories on the page: typing singles out the ones that match,
   // and clicking one writes its name in the search bar.
   const find = document.querySelector('.find');

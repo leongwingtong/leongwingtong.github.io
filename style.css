@@ -257,8 +257,14 @@ footer a:focus-visible { outline-color: #fff; }
 /* On its case study page the same cover shows whole, uncropped, at every width */
 .full { position: relative; }
 .full .stage { aspect-ratio: 1920 / 1215; border-radius: 16px; }
-.full .over { inset: 0; }
+.full .over { inset: 0; aspect-ratio: auto; }
 .full .art, .full .over .keys { width: 100cqw; }
+/* The recorded checkout closes the page. Its own white background runs into the page's */
+.demo { position: relative; display: block; width: min(100%, 1040px, 120vh); margin: clamp(56px, 7vw, 104px) auto 0; padding: 0; border: 0; border-radius: 16px; background: none; cursor: pointer; }
+.demo video { display: block; width: 100%; height: auto; }
+.demo::after { content: ""; position: absolute; left: 50%; top: 48%; width: clamp(36px, 5cqw, 64px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: #14233bd9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%23fff'/%3E%3C/svg%3E") center / 100%; opacity: 0; transition: opacity .2s; }
+.demo.paused::after { opacity: 1; }
+.demo:focus-visible { outline: 3px solid #0a66ff; outline-offset: 2px; }
 /* Dishes and drinks on the screen ripple when tapped; the areas sit outside the link to the case study */
 .keys:not(.front) { position: absolute; left: 50%; top: 50%; width: max(100cqw, 160.2cqh); aspect-ratio: 1920 / 1215; translate: -50% -50%; }
 .keys i { position: absolute; pointer-events: auto; cursor: pointer; touch-action: manipulation; }

@@ -197,30 +197,22 @@ footer a:focus-visible { outline-color: #fff; }
 .art > img:first-child { width: 100%; }
 .art b, .art i, .art > img:not(:first-child) { position: absolute; max-width: none; }
 
-/* Point of sale: the noodles turn, then the coffee, then the receipt prints. The terminal stays still */
-.s-pos .plate { background: #fff; }
-.s-pos b { border-radius: 18%; }
-.anim .s-pos.live .turn { animation: turn 1.3s calc(.4s + var(--n) * .8s) backwards; }
-.s-pos .paper { background: #fff; clip-path: inset(100% 0 0); transition: clip-path 1s steps(12) 2.2s; }
+/* Point of sale: the illustrated bowl, with its chopsticks, and the drink turn gently while the receipt prints. The terminal stays still */
+.s-pos .turn { border-radius: 50%; transition: rotate 2s cubic-bezier(.3, 0, .15, 1) .2s; }
+.s-pos .stick { inset: 0; border-radius: 0; transform-origin: 9.8% 42.14%; /* centre of the bowl */ background: url(assets/cover-pos.jpg) 0 0 / 100% 100%; }
+.anim .s-pos:not(.live) .turn { rotate: -30deg; transition: none; }
+.s-pos .paper { background: #fff; clip-path: inset(100% 0 0); transition: clip-path 1s steps(12) 1.4s; }
 .anim .s-pos:not(.live) .paper { clip-path: inset(0); transition: none; }
-/* slightly smaller while turning, so nothing covers the name, price or tile edge */
-@keyframes turn {
-  0% { rotate: 0deg; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  12%, 85% { scale: .78; }
-  100% { rotate: 360deg; }
-}
 
-/* Shinobi: both ninjas dash in forwards from the left with a motion blur, the trolley first and the parcel after it */
+/* Shinobi: both ninjas make a short dash forwards with a motion blur, the trolley first and the parcel after it */
 /* narrower than the other covers, so both ninjas fit; the cover's edges are this same pink */
 .s-shinobi { background: #fcd8f2; }
 .s-shinobi .art { width: 118cqw; }
 .art svg { position: absolute; }
-.trolley { transition: transform .9s cubic-bezier(.3, .6, .15, 1) .25s; }
-.parcel { transition: transform .6s cubic-bezier(.2, .6, .15, 1) .75s; }
-.anim .live .trolley { animation: dash .9s .25s backwards; }
-.anim .live .parcel { animation: dash .6s .75s backwards; }
-.anim .s-shinobi:not(.live) .trolley { transform: translateX(-640%); transition: none; }
-.anim .s-shinobi:not(.live) .parcel { transform: translateX(-160%); transition: none; }
+.trolley, .parcel { --wait: .25s; transition: transform .7s cubic-bezier(.2, .6, .15, 1) var(--wait), opacity .15s var(--wait); }
+.parcel { --wait: .75s; }
+.anim .live .trolley, .anim .live .parcel { animation: dash .7s var(--wait) backwards; }
+.anim .s-shinobi:not(.live) :is(.trolley, .parcel) { transform: translateX(-65%); opacity: 0; transition: none; }
 @keyframes dash {
   0%, 38% { filter: url(#dash4); }
   39%, 54% { filter: url(#dash3); }

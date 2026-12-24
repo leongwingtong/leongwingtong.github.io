@@ -113,6 +113,45 @@
     s.addEventListener('animationiteration', () => { if (!over) s.classList.remove('play'); });
   });
 
+  // The copyright year follows the calendar. The year in the HTML is the starting point, so a wrong clock can't take it backwards.
+  const owner = document.querySelector('footer .end span');
+  if (owner) owner.textContent = owner.textContent.replace(/\d{4}/, y => Math.max(y, new Date().getFullYear()));
+
+  // The email: the Copy button, or a click on the address itself, copies it. It is a mail link only without JavaScript.
+  const mail = document.querySelector('footer .mail');
+  if (mail) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy';
+    button.innerHTML = '<span>Copy</span><span role="status"></span>';
+    mail.after(button);
+    mail.removeAttribute('href');
+    const said = button.lastChild;
+    let timer = 0;
+    const byHand = text => {
+      const box = document.createElement('textarea');
+      box.value = text;
+      box.style.cssText = 'position:fixed;opacity:0';
+      document.body.append(box);
+      box.select();
+      const ok = document.execCommand('copy');
+      box.remove();
+      return ok;
+    };
+    const copy = async () => {
+      const text = mail.textContent.trim();
+      let ok = true;
+      try { await navigator.clipboard.writeText(text); } catch { ok = byHand(text); }
+      if (!ok) return;
+      button.classList.add('done');
+      said.textContent = 'Copied!';
+      clearTimeout(timer);
+      timer = setTimeout(() => { button.classList.remove('done'); said.textContent = ''; }, 2000);
+    };
+    button.addEventListener('click', copy);
+    mail.addEventListener('click', copy);
+  }
+
   // Footer icons: four solid boxes that fall, tumble, knock into each other and settle on the line.
   // A mouse can pick them up and throw them; a tap makes one hop.
   const pile = document.querySelector('.drop');

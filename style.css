@@ -126,10 +126,17 @@ footer .mail { display: inline-block; margin: 24px 0 40px; font-size: clamp(19px
 footer .end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; border-top: 1px solid #ffffff66; padding-top: 20px; }
 /* Footer links: the underline rises into a yellow marker fill on hover */
 footer a { padding: 2px 4px; margin-inline: -4px; text-decoration: none; background: linear-gradient(var(--yellow), var(--yellow)) 50% 100% / calc(100% - 8px) 2px no-repeat; transition: background-size .28s cubic-bezier(.2, .7, .2, 1), color .18s; }
-footer .mail { margin-inline: -4px; }
+footer .mail { margin-inline: -4px; cursor: pointer; }
 @media (hover: hover) { footer a:hover { background-size: 100% 100%; color: var(--ink); } }
 footer a:focus-visible, footer a:active { background-size: 100% 100%; color: var(--ink); }
-footer a:focus-visible { outline-color: #fff; }
+footer a:focus-visible, .copy:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+/* Copy button beside the email, as on the first portfolio. Both words share one cell, so the button keeps its size */
+.copy { display: inline-grid; place-items: center; min-width: 98px; min-height: 44px; margin-left: 14px; padding: 0 20px; border: 0; border-radius: 22px; background: var(--deep); color: #fff; font: 500 16px/1 var(--sans); vertical-align: middle; cursor: pointer; transition: background .18s, color .18s; }
+.copy span { grid-area: 1 / 1; }
+.copy.done span:first-child { visibility: hidden; }
+@media (hover: hover) { .copy:hover { background: #fff; color: var(--ink); } }
+.copy.done { background: var(--yellow); color: var(--ink); }
+@media (max-width: 480px) { footer .mail { margin-bottom: 14px; } .copy { display: grid; margin: 0 0 28px; } }
 
 @media (max-width: 760px) {
   .work, .part, .skills, .shots.two { grid-template-columns: minmax(0, 1fr); }
@@ -137,7 +144,7 @@ footer a:focus-visible { outline-color: #fff; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .stickers > *, footer a { transition: none; }
+  .stickers > *, footer a, .copy { transition: none; }
 }
 
 /* The parts inside a sticker move only while that sticker is hovered (or for one round after a tap).

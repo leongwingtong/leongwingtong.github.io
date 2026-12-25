@@ -117,6 +117,12 @@
   const owner = document.querySelector('footer .end span');
   if (owner) owner.textContent = owner.textContent.replace(/\d{4}/, y => Math.max(y, new Date().getFullYear()));
 
+  // Make the artwork harder to save: no right-click menu, long-press menu or drag-out on images and video.
+  // Text and links keep their normal menu, and the stickers and footer icons still move (they use pointer events).
+  const art = e => { if (e.target.closest('img, video, .stage, .stickers, .drop')) e.preventDefault(); };
+  document.addEventListener('contextmenu', art);
+  document.addEventListener('dragstart', art);
+
   // The email: the Copy button, or a click on the address itself, copies it.
   // The full address is put together here, so it is never written out in the pages for bots to collect.
   const mail = document.querySelector('footer .mail');

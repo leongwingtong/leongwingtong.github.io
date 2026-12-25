@@ -353,3 +353,6 @@ footer a:focus-visible, .copy:focus-visible { outline: 3px solid #fff; outline-o
   .intro { view-transition-name: work; }
   ::view-transition-group(work) { animation-duration: .5s; }
 }
+
+/* Images can't be dragged out or saved with a long press */
+img, video { -webkit-user-drag: none; -webkit-touch-callout: none; }

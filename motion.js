@@ -117,7 +117,8 @@
   const owner = document.querySelector('footer .end span');
   if (owner) owner.textContent = owner.textContent.replace(/\d{4}/, y => Math.max(y, new Date().getFullYear()));
 
-  // The email: the Copy button, or a click on the address itself, copies it. It is a mail link only without JavaScript.
+  // The email: the Copy button, or a click on the address itself, copies it.
+  // The full address is put together here, so it is never written out in the pages for bots to collect.
   const mail = document.querySelector('footer .mail');
   if (mail) {
     const button = document.createElement('button');
@@ -125,7 +126,7 @@
     button.className = 'copy';
     button.innerHTML = '<span>Copy</span><span role="status"></span>';
     mail.after(button);
-    mail.removeAttribute('href');
+    mail.textContent = ['leongwingtong', 'gmail.com'].join('@');
     const said = button.lastChild;
     let timer = 0;
     const byHand = text => {

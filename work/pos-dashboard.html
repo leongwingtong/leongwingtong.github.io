@@ -28,10 +28,9 @@
 </div></section>
 <div class="cover"><div class="wrap"><img src="../assets/cover-dashboard.jpg" width="1920" height="1200" alt="Point-of-sale dashboard product list"></div></div>
 <div class="band"><div class="wrap">
-<div class="stats"><div><b>50%</b><span>less task completion time in testing</span></div><div><b>100%</b><span>user acceptance rate</span></div><div><b>70%</b><span>fewer categories to manage</span></div></div>
 <section class="part">
   <h2>Summary</h2>
-  <div><ul><li>Designed a centralised multi-location Point-of-Sale (POS) web dashboard, enabling IT executives to <strong>push bulk menu updates while supporting store-level menu and pricing variations.</strong></li><li>Architected a <strong>manual sync framework</strong> for a <strong>local-first architecture</strong>, allowing users to configure menu and settings in advance and push updates to individual POS only when ready to go live.</li><li><strong>Reduced number of categories to manage by 70%</strong> using a master catalog structure with store-level pricing and visibility overrides.</li></ul></div>
+  <div><ul><li>Designed a centralised multi-location Point-of-Sale (POS) web dashboard, enabling IT executives to <strong>push bulk menu updates while supporting store-level menu and pricing variations.</strong></li><li>Architected a <strong>manual sync framework</strong> for a <strong>local-first architecture</strong>, allowing users to configure menu and settings in advance and push updates to individual POS only when ready to go live.</li><li>Designed a master catalog structure to <strong>reduce duplicate categories</strong>, with store-level pricing and visibility overrides.</li></ul></div>
 </section>
 <section class="part">
   <h2>When one menu doesn’t fit all</h2>
@@ -42,7 +41,7 @@
 </section>
 <section class="part">
   <h2>Shared categories, local prices</h2>
-  <div><p>To solve these challenges, we conceptually explored several approaches, including item-centric architecture (where categories are tags assigned to individual products), before deciding on a <strong>category-centric architecture</strong> using <strong>master categories</strong> shared across selected outlets. This allowed <strong>multiple products to be updated simultaneously</strong> as a group, which fits the mental model of brand managers when they request a menu update.</p><p>To handle outlet customisation, we introduced <strong>Localised Pricing</strong> on individual products, enabling overrides for outlets using the parent category. Each product page reflects a default price alongside a list of POS using that category, where outlets can easily override the default price or hide the product if they do not sell it. This approach significantly <strong>reduced the number of separate categories that IT executives had to manage by 70%</strong>, eliminating CSV-related errors and manual overhead.</p></div>
+  <div><p>To solve these challenges, we conceptually explored several approaches, including item-centric architecture (where categories are tags assigned to individual products), before deciding on a <strong>category-centric architecture</strong> using <strong>master categories</strong> shared across selected outlets. This allowed <strong>multiple products to be updated simultaneously</strong> as a group, which fits the mental model of brand managers when they request a menu update.</p><p>To handle outlet customisation, we introduced <strong>Localised Pricing</strong> on individual products, enabling overrides for outlets using the parent category. Each product page reflects a default price alongside a list of POS using that category, where outlets can easily override the default price or hide the product if they do not sell it. This approach was designed to <strong>reduce duplicate categories</strong> and remove the need to update prices by CSV.</p></div>
   <div class="shots">
     <figure><img src="../assets/dash-master.jpg" width="2411" height="1448" alt="Wireframe flow from the product list to one outlet’s menu" loading=lazy><figcaption>Wireframes: from master products to one outlet’s menu</figcaption></figure>
     <figure><img src="../assets/dash-pricing.jpg" width="1800" height="757" alt="Product page with price overrides for individual terminals" loading=lazy><figcaption>Price overrides by terminal</figcaption></figure>
@@ -50,7 +49,7 @@
 </section>
 <section class="part">
   <h2>Central control, local flexibility</h2>
-  <div><p>The underlying problem wasn't just about updating prices or streamlining screens. The company was trying to run a multi-outlet restaurant group on a <strong>decentralised POS model</strong> that only worked when outlet managers operated in silos. This model could not scale to 400 POS under <strong>centralised IT operations</strong>. By replacing it with a centralised master catalog and contextual override, the solution eliminated the rigid limits of decentralisation while preserving the localised flexibility the outlets needed.</p></div>
+  <div><p>The underlying problem wasn't just about updating prices or streamlining screens. The company was trying to run a multi-outlet restaurant group on a <strong>decentralised POS model</strong> that only worked when outlet managers operated in silos. This model could not scale to 400 POS under <strong>centralised IT operations</strong>. By replacing it with a centralised master catalog and contextual override, the solution was designed to remove the rigid limits of decentralisation while preserving the localised flexibility the outlets needed.</p></div>
   <div class="shots">
     <figure><img src="../assets/dash-system.jpg" width="1600" height="900" alt="Dashboard component library with navigation, form and listing components" loading=lazy><figcaption>Component library</figcaption></figure>
   </div>

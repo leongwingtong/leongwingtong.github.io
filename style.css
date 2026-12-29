@@ -356,3 +356,39 @@ footer a:focus-visible, .copy:focus-visible { outline: 3px solid #fff; outline-o
 
 /* Images can't be dragged out or saved with a long press */
 img, video { -webkit-user-drag: none; -webkit-touch-callout: none; }
+
+/* Earlier work: a row that drifts sideways on its own. It can also be swiped, and each design opens in full. */
+.early { overflow: hidden; }
+.early .wrap { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+.early .wrap p { margin: 10px 0 0; color: var(--soft); }
+.hold, .shut { flex: none; min-height: 44px; padding: 0 20px; border: 1px solid #14233b40; border-radius: 22px; background: #fff; color: var(--ink); font: 500 16px/1 var(--sans); cursor: pointer; }
+.hold, .shut { display: grid; place-items: center; width: 44px; padding: 0; }
+.hold .go, .hold.off .bars { display: none; }
+.hold.off .go { display: inline; }
+.hold[hidden] { display: none; }
+.hold:hover, .shut:hover { background: var(--ink); color: #fff; }
+.reel { list-style: none; display: flex; margin: 32px calc(-1 * max(5vw, 20px)) 0; padding: 6px 0 24px; overflow-x: auto; scrollbar-width: none; }
+.reel::-webkit-scrollbar { display: none; }
+@media (hover: hover) and (pointer: fine) { .reel, .reel button { cursor: grab; } }
+.reel { user-select: none; -webkit-user-select: none; }
+.reel.held, .reel.held button { cursor: grabbing; }
+.reel.held button:hover img { transform: none; }
+.reel li { flex: none; width: clamp(270px, 31vw, 420px); padding-left: 24px; box-sizing: content-box; }
+.reel button { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
+.reel img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px #14233b1a, 0 8px 22px #14233b14; transition: transform .3s; }
+.reel button:hover img { transform: translateY(-4px); }
+.reel b { display: block; margin-top: 16px; font-weight: 600; }
+.reel button:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.reel span { color: var(--soft); }
+.reel button:focus-visible, .hold:focus-visible, .shut:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.reel button:focus-visible { border-radius: 14px; }
+.look { width: min(980px, 94vw); max-width: none; max-height: 90vh; max-height: 90dvh; margin: auto; padding: 0 clamp(18px, 4vw, 44px) clamp(18px, 4vw, 44px); border: 0; border-radius: 20px; background: #fff; color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
+.look::backdrop { background: #14233bb3; }
+.look .top { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: start; gap: 20px; padding: clamp(18px, 3vw, 32px) 0 14px; background: #fff; }
+.look h2 { font-size: clamp(27px, 3vw, 40px); }
+.look p { margin: 0; }
+.look .when { color: var(--soft); }
+.look .note { max-width: 62ch; margin-bottom: 24px; }
+.look .note:empty, .look .when:empty { display: none; }
+.look img { display: block; width: 100%; height: auto; border-radius: 8px; background: #eef2f7; box-shadow: 0 0 0 1px #14233b1a; }
+html:has(.look[open]) { overflow: hidden; }

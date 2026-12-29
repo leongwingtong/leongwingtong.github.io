@@ -113,6 +113,112 @@
     s.addEventListener('animationiteration', () => { if (!over) s.classList.remove('play'); });
   });
 
+  // Earlier work: the row drifts sideways and loops. It waits while someone is pointing at it, dragging it, touching it,
+  // tabbing through it or looking at a design, and the Pause button stops it for good.
+  const reel = document.querySelector('.reel');
+  if (reel) {
+    const look = document.querySelector('.look'), hold = document.querySelector('.hold');
+    const count = reel.children.length;
+    const lap = () => reel.children.length > count ? reel.children[count].offsetLeft - reel.children[0].offsetLeft : 0;
+
+    // Drag with the mouse to browse, with a short glide on release. Touch screens already swipe by themselves.
+    let grab = null, gliding = false, dragged = false;
+    const slide = by => {
+      const l = lap();
+      let to = reel.scrollLeft + by;
+      if (l) to = (to % l + l) % l;
+      reel.scrollLeft = to;
+    };
+    reel.addEventListener('pointerdown', e => {
+      dragged = gliding = false;
+      if (e.pointerType === 'mouse' && e.button === 0) grab = { id: e.pointerId, from: e.clientX, x: e.clientX, t: e.timeStamp, v: 0 };
+    });
+    reel.addEventListener('pointermove', e => {
+      if (!grab || e.pointerId !== grab.id) return;
+      if (!dragged) {
+        if (Math.abs(e.clientX - grab.from) < 6) return;
+        dragged = true;
+        reel.setPointerCapture(e.pointerId);
+        reel.classList.add('held');
+      }
+      const by = grab.x - e.clientX, ms = Math.max(e.timeStamp - grab.t, 1);
+      slide(by);
+      grab.v = grab.v * .6 + by / ms * .4;
+      grab.x = e.clientX;
+      grab.t = e.timeStamp;
+    });
+    const drop = e => {
+      if (!grab) return;
+      let v = dragged && !calm && e.timeStamp - grab.t < 80 ? Math.max(-2.5, Math.min(2.5, grab.v)) : 0, then = performance.now();
+      grab = null;
+      reel.classList.remove('held');
+      const glide = now => {
+        if (!gliding) return;
+        const ms = Math.min(now - then, 60);
+        then = now;
+        slide(v * ms);
+        v *= Math.pow(.995, ms);
+        if (Math.abs(v) > .04) requestAnimationFrame(glide);
+        else gliding = false;
+      };
+      if (v) { gliding = true; requestAnimationFrame(glide); }
+    };
+    addEventListener('pointerup', drop);
+    addEventListener('pointercancel', drop);
+
+    reel.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      // Letting go after a drag is not a click on the design underneath.
+      if (!b || dragged && e.detail) return;
+      const img = look.querySelector('img'), name = b.querySelector('b').textContent;
+      look.querySelector('h2').textContent = name;
+      look.querySelector('.when').textContent = (b.querySelector('span') || {}).textContent || '';
+      look.querySelector('.note').textContent = b.dataset.note;
+      img.removeAttribute('src');
+      img.width = b.dataset.w;
+      img.height = b.dataset.h;
+      img.alt = name + ', full design';
+      img.src = b.dataset.full;
+      look.showModal();
+      look.scrollTop = 0;
+    });
+    look.querySelector('.shut').addEventListener('click', () => look.close());
+    look.addEventListener('click', e => { if (e.target === look) look.close(); });
+
+    if (!calm) {
+      // Two more sets make the loop seamless, on very wide screens too; keyboards and screen readers only meet the first.
+      const first = [...reel.children];
+      [...first, ...first].forEach(li => {
+        const twin = li.cloneNode(true);
+        twin.setAttribute('aria-hidden', 'true');
+        twin.querySelector('button').tabIndex = -1;
+        reel.append(twin);
+      });
+      let stopped = false, over = false, near = false, touchedAt = -1e9, last = 0, x = 0;
+      hold.hidden = false;
+      hold.addEventListener('click', () => { stopped = !stopped; hold.classList.toggle('off', stopped); hold.setAttribute('aria-label', (stopped ? 'Play' : 'Pause') + ' the moving row'); });
+      reel.addEventListener('pointerenter', e => { over = e.pointerType === 'mouse'; });
+      reel.addEventListener('pointerleave', () => { over = false; });
+      for (const t of ['touchstart', 'touchmove', 'touchend', 'wheel']) reel.addEventListener(t, () => { touchedAt = performance.now(); }, { passive: true });
+      const step = now => {
+        if (!near) return;
+        requestAnimationFrame(step);
+        const gap = Math.min(now - last, 60);
+        last = now;
+        const loop = lap();
+        if (Math.abs(reel.scrollLeft - x) > 2) x = reel.scrollLeft;
+        const waiting = stopped || over || grab || gliding || look.open || now - touchedAt < 2500 || reel.querySelector(':focus-visible');
+        if (!waiting) x += gap * .04;
+        if (x >= loop) x -= loop;
+        if (!waiting) reel.scrollLeft = x;
+      };
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting && !near) { near = true; last = performance.now(); requestAnimationFrame(step); }
+        else if (!e.isIntersecting) near = false;
+      }).observe(reel);
+    }
+  }
+
   // The copyright year follows the calendar. The year in the HTML is the starting point, so a wrong clock can't take it backwards.
   const owner = document.querySelector('footer .end span');
   if (owner) owner.textContent = owner.textContent.replace(/\d{4}/, y => Math.max(y, new Date().getFullYear()));

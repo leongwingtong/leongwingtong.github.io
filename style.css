@@ -74,6 +74,7 @@ nav a:hover, nav [aria-current] { text-decoration: underline; }
 .case { --top: var(--tint); }
 .intro { background: var(--tint); padding-top: clamp(24px, 4vw, 56px); }
 .intro h1 { max-width: 17ch; }
+.intro h1.long { max-width: 22ch; }
 .intro .lead { font-size: 20px; margin-top: 24px; }
 .facts { display: flex; flex-wrap: wrap; gap: 16px 48px; margin: 28px 0 0; }
 .facts dt { color: var(--soft); font-size: 15px; }

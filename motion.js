@@ -4,6 +4,41 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Visitor counts (GoatCounter, no cookies). Does nothing if the counter is blocked, and it skips the local preview by itself.
   const tally = (path, title) => { if (window.goatcounter && goatcounter.count) goatcounter.count({ path, title, event: true }); };
+
+  // Reading counts. The section a third of the way down the screen is the one being read. Its clock runs only while the page
+  // is in view and someone has moved, scrolled or typed in the last minute. Case studies count 5, 15 and 45 seconds in each
+  // section, and the section people were on when they left. Other pages only count 5 seconds.
+  const story = /\/work\//.test(location.pathname);
+  const page = location.pathname.split('/').pop().replace('.html', '') || 'index';
+  const label = page === 'index' ? 'Home' : page === 'about' ? 'About' : document.title.split(',')[0];
+  const parts = [...document.querySelectorAll('main section, footer')].reduce((list, el) => {
+    const head = el.matches('footer, .next') ? null : el.querySelector('h1, h2');
+    const name = el.matches('.next') || story && el.matches('footer') ? 'End' : el.matches('footer') ? 'Contact' : el.matches('.intro, .hero') ? 'Intro' : head && head.textContent.trim();
+    const last = list[list.length - 1];
+    if (name && !(last && last.name === name)) list.push({ el, name, n: list.length, time: 0, marks: story ? [5, 15, 45] : [5] });
+    return list;
+  }, []);
+  const reading = () => parts.reduce((now, p) => p.el.getBoundingClientRect().top <= innerHeight / 3 ? p : now, parts[0]);
+  const key = p => `${page}-${p.n}-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+  let active = performance.now(), beat = active, left = false;
+  for (const t of ['scroll', 'pointermove', 'pointerdown', 'touchstart', 'keydown']) addEventListener(t, () => { active = performance.now(); }, { passive: true });
+  if (parts.length) setInterval(() => {
+    const now = performance.now(), gap = Math.min(now - beat, 1500);
+    beat = now;
+    if (document.hidden || now - active > 60000) return;
+    const p = reading();
+    p.time += gap / 1000;
+    if (p.time >= p.marks[0]) {
+      const s = p.marks.shift();
+      tally(`read-${key(p)}-${s}s`, `${label}: read "${p.name}" for ${s}+ seconds`);
+    }
+  }, 1000);
+  if (story && parts.length) addEventListener('pagehide', () => {
+    if (left) return;
+    left = true;
+    const p = reading();
+    tally(`left-${key(p)}`, `${label}: left at "${p.name}"`);
+  });
   const clamp = n => Math.min(1, Math.max(0, n));
 
   if (!calm) {

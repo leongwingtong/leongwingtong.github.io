@@ -2,6 +2,8 @@
 // Without JavaScript, or with "reduce motion" on, every scene shows its finished state.
 {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Visitor counts (GoatCounter, no cookies). Does nothing if the counter is blocked, and it skips the local preview by itself.
+  const tally = (path, title) => { if (window.goatcounter && goatcounter.count) goatcounter.count({ path, title, event: true }); };
   const clamp = n => Math.min(1, Math.max(0, n));
 
   if (!calm) {
@@ -180,6 +182,7 @@
       img.alt = name + ', full design';
       img.src = b.dataset.full;
       look.showModal();
+      tally('design-' + b.dataset.full.replace(/^.*early-|\.jpg$/g, ''), 'Opened: ' + name);
       look.scrollTop = 0;
     });
     look.querySelector('.shut').addEventListener('click', () => look.close());
@@ -268,6 +271,7 @@
       let ok = true;
       try { await navigator.clipboard.writeText(text); } catch { ok = byHand(text); }
       if (!ok) return;
+      tally('email-copied', 'Copied the email address');
       button.classList.add('done');
       said.textContent = 'Copied!';
       clearTimeout(timer);

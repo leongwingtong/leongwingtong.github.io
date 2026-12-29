@@ -118,8 +118,8 @@
   const reel = document.querySelector('.reel');
   if (reel) {
     const look = document.querySelector('.look'), hold = document.querySelector('.hold');
-    const count = reel.children.length;
-    const lap = () => reel.children.length > count ? reel.children[count].offsetLeft - reel.children[0].offsetLeft : 0;
+    const row = reel.querySelector('ul'), count = row.children.length;
+    const lap = () => row.children.length > count ? row.children[count].offsetLeft - row.children[0].offsetLeft : 0;
 
     // Drag with the mouse to browse, with a short glide on release. Touch screens already swipe by themselves.
     let grab = null, gliding = false, dragged = false;
@@ -187,34 +187,46 @@
 
     if (!calm) {
       // Two more sets make the loop seamless, on very wide screens too; keyboards and screen readers only meet the first.
-      const first = [...reel.children];
+      const first = [...row.children];
       [...first, ...first].forEach(li => {
         const twin = li.cloneNode(true);
         twin.setAttribute('aria-hidden', 'true');
         twin.querySelector('button').tabIndex = -1;
-        reel.append(twin);
+        row.append(twin);
       });
-      let stopped = false, over = false, near = false, touchedAt = -1e9, last = 0, x = 0;
-      hold.hidden = false;
-      hold.addEventListener('click', () => { stopped = !stopped; hold.classList.toggle('off', stopped); hold.setAttribute('aria-label', (stopped ? 'Play' : 'Pause') + ' the moving row'); });
-      reel.addEventListener('pointerenter', e => { over = e.pointerType === 'mouse'; });
-      reel.addEventListener('pointerleave', () => { over = false; });
-      for (const t of ['touchstart', 'touchmove', 'touchend', 'wheel']) reel.addEventListener(t, () => { touchedAt = performance.now(); }, { passive: true });
-      const step = now => {
-        if (!near) return;
-        requestAnimationFrame(step);
-        const gap = Math.min(now - last, 60);
-        last = now;
-        const loop = lap();
-        if (Math.abs(reel.scrollLeft - x) > 2) x = reel.scrollLeft;
-        const waiting = stopped || over || grab || gliding || look.open || now - touchedAt < 2500 || reel.querySelector(':focus-visible');
-        if (!waiting) x += gap * .04;
-        if (x >= loop) x -= loop;
-        if (!waiting) reel.scrollLeft = x;
+      // The drift is a browser animation, not a scroll: scrolling rounds to whole pixels, which looks uneven this slowly.
+      // As soon as someone takes over, the distance travelled is handed to the scroll position, so nothing jumps.
+      let stopped = false, over = false, near = false, touchedAt = -1e9, drift = null, from = 0, length = 0;
+      const speed = .04;
+      const settle = () => {
+        if (!drift) return;
+        const to = (from + (drift.currentTime || 0) * speed) % length;
+        drift.cancel();
+        drift = null;
+        reel.scrollLeft = to;
       };
+      const check = () => {
+        if (!near || stopped || over || grab || gliding || look.open || performance.now() - touchedAt < 2500 || reel.querySelector(':focus-visible')) return settle();
+        if (drift) return;
+        length = lap();
+        if (!length) return;
+        reel.scrollLeft %= length;
+        from = reel.scrollLeft;
+        drift = row.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-length}px)` }], { duration: length / speed, iterations: Infinity });
+      };
+      hold.hidden = false;
+      hold.addEventListener('click', () => { stopped = !stopped; hold.classList.toggle('off', stopped); hold.setAttribute('aria-label', (stopped ? 'Play' : 'Pause') + ' the moving row'); check(); });
+      reel.addEventListener('pointerenter', e => { over = e.pointerType === 'mouse'; check(); });
+      reel.addEventListener('pointerleave', () => { over = false; });
+      reel.addEventListener('focusin', check);
+      for (const t of ['touchstart', 'touchmove', 'touchend', 'wheel']) reel.addEventListener(t, () => { touchedAt = performance.now(); settle(); }, { passive: true });
+      addEventListener('resize', settle);
+      let timer = 0;
       new IntersectionObserver(([e]) => {
-        if (e.isIntersecting && !near) { near = true; last = performance.now(); requestAnimationFrame(step); }
-        else if (!e.isIntersecting) near = false;
+        near = e.isIntersecting;
+        clearInterval(timer);
+        if (near) timer = setInterval(check, 200);
+        check();
       }).observe(reel);
     }
   }

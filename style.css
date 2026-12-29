@@ -367,7 +367,8 @@ img, video { -webkit-user-drag: none; -webkit-touch-callout: none; }
 .hold.off .go { display: inline; }
 .hold[hidden] { display: none; }
 .hold:hover, .shut:hover { background: var(--ink); color: #fff; }
-.reel { list-style: none; display: flex; margin: 32px calc(-1 * max(5vw, 20px)) 0; padding: 6px 0 24px; overflow-x: auto; scrollbar-width: none; }
+.reel { margin: 32px calc(-1 * max(5vw, 20px)) 0; overflow-x: auto; scrollbar-width: none; }
+.reel ul { list-style: none; display: flex; margin: 0; padding: 6px 0 24px; }
 .reel::-webkit-scrollbar { display: none; }
 @media (hover: hover) and (pointer: fine) { .reel, .reel button { cursor: grab; } }
 .reel { user-select: none; -webkit-user-select: none; }

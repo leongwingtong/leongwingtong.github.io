@@ -5,6 +5,25 @@
   // Visitor counts (GoatCounter, no cookies). Does nothing if the counter is blocked, and it skips the local preview by itself.
   const tally = (path, title) => { if (window.goatcounter && goatcounter.count) goatcounter.count({ path, title, event: true }); };
 
+  // Back to top: appears after one screen of scrolling, and moves up when the footer's last line arrives so it never covers it.
+  {
+    const up = document.createElement('a');
+    up.className = 'up';
+    up.href = '#top';
+    up.setAttribute('aria-label', 'Back to top');
+    up.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>';
+    document.body.append(up);
+    const end = document.querySelector('footer .end');
+    const place = () => {
+      up.classList.toggle('on', scrollY > innerHeight);
+      const over = end ? innerHeight - end.getBoundingClientRect().top : 0;
+      up.style.setProperty('--lift', Math.max(0, over) + 'px');
+    };
+    addEventListener('scroll', place, { passive: true });
+    addEventListener('resize', place);
+    place();
+  }
+
   // Reading counts. The section a third of the way down the screen is the one being read. Its clock runs only while the page
   // is in view and someone has moved, scrolled or typed in the last minute. Case studies count 5, 15 and 45 seconds in each
   // section, and the section people were on when they left. Other pages only count 5 seconds.

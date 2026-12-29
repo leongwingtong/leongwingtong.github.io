@@ -394,3 +394,10 @@ img, video { -webkit-user-drag: none; -webkit-touch-callout: none; }
 .look .note:empty, .look .when:empty { display: none; }
 .look img { display: block; width: 100%; height: auto; border-radius: 8px; background: #eef2f7; box-shadow: 0 0 0 1px #14233b1a; }
 html:has(.look[open]) { overflow: hidden; }
+
+/* Back to top, on every page (added by motion.js) */
+.up { position: fixed; z-index: 4; right: 16px; bottom: 16px; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #14233b40; border-radius: 50%; background: #fff; color: var(--ink); visibility: hidden; opacity: 0; transform: translateY(calc(8px - var(--lift, 0px))); transition: opacity .2s, visibility .2s; }
+.up.on { visibility: visible; opacity: 1; transform: translateY(calc(0px - var(--lift, 0px))); }
+@media (hover: hover) { .up:hover { background: var(--ink); color: #fff; } }
+.up:focus-visible { border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) { .up { transition: none; } }

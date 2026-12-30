@@ -1,5 +1,9 @@
 User-agent: Googlebot-Image
 Disallow: /
 
+User-agent: ia_archiver
+User-agent: archive.org_bot
+Disallow: /
+
 User-agent: *
 Allow: /
